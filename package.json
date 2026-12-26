@@ -1,0 +1,31 @@
+{
+  "name": "ruvy",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test route.test.mjs gemini.test.mjs preferences.test.mjs && vite build",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.0",
+    "@mapbox/vector-tile": "^3.0.0",
+    "@phosphor-icons/react": "^2.1.10",
+    "maplibre-gl": "^6.23.1",
+    "pbf": "^5.2.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^8.4.6",
+    "vt-pbf": "^3.1.3"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3"
+  }
+}

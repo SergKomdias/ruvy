@@ -1,0 +1,642 @@
+{
+  "0": {
+    "uk": "Прогуляйтеся серед мозаїчних котів, незвичайних лав і скульптур над схилами Подолу.",
+    "en": "Walk among mosaic cats, unusual benches and sculptures above the slopes of Podil."
+  },
+  "1": {
+    "uk": "Поїздка між Михайлівською і Поштовою площами з краєвидом на Дніпро.",
+    "en": "Ride between Mykhailivska and Poshtova squares with views of the Dnipro."
+  },
+  "2": {
+    "uk": "Лялькові вистави в театрі-замку над Хрещатим парком. Вік глядачів зазначено в афіші.",
+    "en": "See a puppet show in a castle above Khreshchatyi Park. Check the programme for age recommendations."
+  },
+  "3": {
+    "uk": "Подивіться тренування з трибун. Щоб покататися на треку, заздалегідь уточніть умови допуску та прокату.",
+    "en": "Watch training from the stands. Check admission and rental rules before riding on the track."
+  },
+  "4": {
+    "uk": "Історичний ансамбль із собором XI століття, мозаїками та дзвіницею. Ціна квитків залежить від обраних експозицій.",
+    "en": "Explore an 11th-century cathedral, mosaics and a bell tower. Ticket prices depend on which exhibitions you visit."
+  },
+  "6": {
+    "uk": "Тінисті алеї для неспішної прогулянки чи пробіжки. Частину доріжок біля урядового кварталу можуть перекривати.",
+    "en": "Shaded paths for a stroll or a run. Some paths near the government quarter may be closed."
+  },
+  "7": {
+    "uk": "Балет і опера в історичній залі. Ціна залежить від вистави й місця в залі.",
+    "en": "See ballet or opera in a historic auditorium. Prices vary by performance and seat."
+  },
+  "8": {
+    "uk": "Візьміть каву в одній із кав’ярень на площі й пройдіться до фонтанів на Хрещатику.",
+    "en": "Pick up coffee on the square and walk to the fountains on Khreshchatyk."
+  },
+  "10": {
+    "uk": "Зробіть перерву на обід у критому ринку. Вхід вільний, бюджет враховує замовлення їжі.",
+    "en": "Stop for lunch inside the covered market. Entry is free. The budget includes food."
+  },
+  "11": {
+    "uk": "Особняк Владислава Городецького зі скульптурами тварин. Доступ на вулицю обмежено. Оглядайте будівлю лише з дозволених місць.",
+    "en": "Vladyslav Horodetskyi’s mansion features animal sculptures. Street access is restricted. View it only from permitted areas."
+  },
+  "k0": {
+    "uk": "З боку Межигірської знайдіть арку з двома постатями. Роздивіться ліпнину з тротуару, не заходячи до житлових під’їздів.",
+    "en": "Look for two figures on the arch facing Mezhyhirska Street. Admire the stucco from the pavement without entering residential buildings."
+  },
+  "k1": {
+    "uk": "З Костьольної зазирніть в арку старого будинку. Флігель за фасадом підказує, як забудовували квартал.",
+    "en": "Look through the arch on Kostolna Street. The wing behind the façade shows how the block developed."
+  },
+  "k2": {
+    "uk": "Якщо прохід відкритий, погляньте, як кольорова мозаїка змінює звичайний київський двір.",
+    "en": "If the passage is open, see how colourful mosaics transform an ordinary Kyiv courtyard."
+  },
+  "k3": {
+    "uk": "На Хорива зверніть до старої подільської арки. Порівняйте невисокі дворові фасади із забудовою вулиці.",
+    "en": "Turn off Khoryva Street towards an old Podil arch. Compare the low courtyard façades with the buildings on the street."
+  },
+  "k4": {
+    "uk": "Пройдіть відкритою частиною алеї до колишнього Інституту шляхетних дівчат. З двору будівля виглядає інакше.",
+    "en": "Follow the open section of the avenue to the former Institute for Noble Maidens. The courtyard offers a different view."
+  },
+  "k5": {
+    "uk": "Рештки літнього театру біля старих укріплень на схилі Дніпра. Оглядайте лише з відкритої частини Паркової дороги. Не заходьте за огорожі чи на аварійні конструкції.",
+    "en": "See the remains of a summer theatre by old fortifications on the Dnipro hillside only from the open part of Parkova Road. Stay out of fenced areas and off unsafe structures."
+  },
+  "k6": {
+    "uk": "Відомий двір на Рейтарській з історією про міських круків. Поважайте спокій мешканців і заходьте лише за вільного доступу.",
+    "en": "This Reitarska courtyard is known for its ravens. Respect residents’ peace and enter only when public access is allowed."
+  },
+  "v0": {
+    "uk": "Біля Золотих воріт знайдіть особняк із вежами й загостреними вікнами. З протилежного боку вулиці видно, чому його називають замком.",
+    "en": "By the Golden Gate, look for towers and pointed windows. From across the street you can see why this mansion is called a castle."
+  },
+  "v1": {
+    "uk": "Погляньте на наріжну вежу. На початку XX століття цей прибутковий будинок височів над іншими житловими спорудами Києва.",
+    "en": "Look up at the corner tower. In the early 1900s this apartment building rose above Kyiv’s other homes."
+  },
+  "v10": {
+    "uk": "Володимирською можна поєднати в одній прогулянці Золоті ворота, Софію та старі університетські квартали.",
+    "en": "Follow Volodymyrska Street to link the Golden Gate, Saint Sophia and the old university quarter in one walk."
+  },
+  "v100": {
+    "uk": "Доріжки серед сосен на лівому березі підійдуть для неквапливої прогулянки чи пробіжки.",
+    "en": "Take an easy walk or run along pine-lined paths on the left bank."
+  },
+  "v101": {
+    "uk": "Прогулянка вздовж води з видом на правий берег. Дорогою є велодоріжки та кав’ярні.",
+    "en": "Walk along the water facing the right bank. There are cycle paths and cafés along the way."
+  },
+  "v102": {
+    "uk": "Репертуарний театр біля площі Франка. Оберіть виставу й перевірте квитки на потрібну дату.",
+    "en": "A repertory theatre by Franko Square. Pick a production and check tickets for your date."
+  },
+  "v103": {
+    "uk": "Сучасна сцена на Андріївському узвозі. До вистави прогуляйтеся Подолом і підніміться до театру пішки.",
+    "en": "A contemporary stage on Andriivskyi Descent. Stroll through Podil and walk uphill to the theatre before the show."
+  },
+  "v104": {
+    "uk": "Знайдіть бронзового кота в сквері біля Золотих воріт. Зупиніться для фото дорогою до Ярославового Валу.",
+    "en": "Find the bronze cat in the garden by the Golden Gate. Stop for a photo on your way to Yaroslaviv Val."
+  },
+  "v105": {
+    "uk": "Огляньте цегляні укріплення та експозиції з історії міста. Відвідуйте лише відкриті ділянки музею.",
+    "en": "Explore brick fortifications and city history exhibits. Stay in museum areas open to visitors."
+  },
+  "v107": {
+    "uk": "Вузька пішохідна вулиця біля Хрещатика. Пройдіть під арками й роздивіться скульптури над вітринами.",
+    "en": "Walk under the arches of this narrow pedestrian street near Khreshchatyk and spot sculptures above the shop windows."
+  },
+  "v11": {
+    "uk": "Завітайте до собору в години відвідування й роздивіться монументальні розписи. Під час служби зберігайте тишу.",
+    "en": "Visit during opening hours to see the cathedral’s monumental murals. Keep quiet during services."
+  },
+  "v116": {
+    "uk": "Українські страви за давніми рецептами в сучасній подачі. Спробуйте знайомі продукти в несподіваних поєднаннях.",
+    "en": "Traditional Ukrainian recipes with a modern presentation. Try familiar ingredients in unexpected combinations."
+  },
+  "v119": {
+    "uk": "Грузинська кухня для тривалого обіду. Замовте хачапурі на всіх і холодні закуски.",
+    "en": "Settle in for a leisurely Georgian lunch with shared khachapuri and cold starters."
+  },
+  "v12": {
+    "uk": "Маршрут між старими фасадами, кав’ярнями й галереями. Залиште час на вітрини та вуличне мистецтво.",
+    "en": "Walk past historic façades, small cafés and galleries. Allow time for window shopping and street art."
+  },
+  "v126": {
+    "uk": "Фуд-хол у колишній промисловій будівлі. Обирайте різні страви й зустрічайтеся за спільним столом.",
+    "en": "A food hall in a former industrial building. Pick different dishes and meet back at a shared table."
+  },
+  "v13": {
+    "uk": "Пройдіться від Золотих воріт уздовж прибуткових будинків. Зверніть увагу на вежі, маскарони й старі двері.",
+    "en": "Walk past historic apartment buildings from the Golden Gate. Look for turrets, carved faces and ornate doors."
+  },
+  "v130": {
+    "uk": "Відкритий артпростір біля Дніпра. Виставки й концерти залежать від програми майданчика.",
+    "en": "An open-air arts venue by the Dnipro. Check the programme for exhibitions and concerts."
+  },
+  "v133": {
+    "uk": "Парк на схилі Дніпра з невеликою церквою XIX століття. На спуску між старими деревами видно річку.",
+    "en": "A hillside park with a small 19th-century church. Glimpse the Dnipro between old trees on the way down."
+  },
+  "v141": {
+    "uk": "Велика територія з тваринами з різних куточків світу. Для короткого візиту оберіть кілька павільйонів заздалегідь.",
+    "en": "See animals from around the world across spacious grounds. For a short visit, choose a few pavilions in advance."
+  },
+  "v143": {
+    "uk": "Біля вокзалу виставлені старі локомотиви й пасажирські вагони. Заздалегідь уточніть доступ на виставкову платформу.",
+    "en": "See vintage locomotives and passenger carriages near the station. Check access to the exhibition platform ahead of time."
+  },
+  "v144": {
+    "uk": "Київська пиріжкова працює з 1947 року. Візьміть гарячу випічку дорогою до Золотих воріт.",
+    "en": "This Kyiv pie shop dates back to 1947. Grab a hot pastry on your way to the Golden Gate."
+  },
+  "v145": {
+    "uk": "Бістро європейської кухні для спокійної вечері вдвох після прогулянки університетським кварталом.",
+    "en": "A European bistro for a quiet dinner for two after a walk around the university quarter."
+  },
+  "v147": {
+    "uk": "Спробуйте каву з різних регіонів. Запитайте, яке зерно сьогодні заварюють у фільтрі, і порівняйте з еспресо.",
+    "en": "Taste coffee from different regions. Ask about today’s filter beans and compare the brew with an espresso."
+  },
+  "v148": {
+    "uk": "Пекарня й бістро під одним дахом. Зайдіть по хліб і випічку або залиштеся на обід.",
+    "en": "A bakery and bistro under one roof. Pick up bread and pastries or stay for lunch."
+  },
+  "v152": {
+    "uk": "Історія України відображена в інтер’єрі та меню. Щоб знайти вхід на Майдані, звіртеся з підказками закладу.",
+    "en": "The dining rooms and menu reflect Ukrainian history. Follow the venue’s directions to find the entrance on Maidan."
+  },
+  "v153": {
+    "uk": "Піцерія з терасою. Замовте кілька піц на компанію й порівняйте італійські та американські начинки.",
+    "en": "A pizzeria with a terrace. Share a few pizzas to compare Italian and American toppings."
+  },
+  "v156": {
+    "uk": "В історичній залі проходять вистави й камерні концерти. Перевірте програму на обраний вечір.",
+    "en": "This historic hall hosts plays and intimate performances. Check the programme for your evening."
+  },
+  "v157": {
+    "uk": "За старовинним аптечним прилавком зібрано склянки, ваги й інструменти. На екскурсії дізнаєтесь, як готували ліки.",
+    "en": "See bottles, scales and tools behind a historic pharmacy counter. A tour explains how medicines were made."
+  },
+  "v159": {
+    "uk": "Поєднайте виставку сучасного мистецтва на Подолі з відвідуванням маленького саду та крамниці при галереї.",
+    "en": "Pair a contemporary art exhibition in Podil with a visit to the gallery’s small garden and shop."
+  },
+  "v164": {
+    "uk": "Сніданки весь день і велика вітрина тортів. Можна забігти лише на десерт.",
+    "en": "All-day breakfast and a large cake counter. Stop by even if you only have time for dessert."
+  },
+  "v165": {
+    "uk": "Піцерія, заснована ветеранами. Розділіть велику піцу з друзями або візьміть замовлення із собою.",
+    "en": "A pizzeria founded by veterans. Share a large pizza with friends or get it to go."
+  },
+  "v17": {
+    "uk": "Від метро «Університет» спустіться до тінистих алей саду. Прогулянки просто неба й екскурсії оранжереями проходять окремо.",
+    "en": "Walk down from Universytet metro to the shaded garden paths. Outdoor visits and greenhouse tours are separate."
+  },
+  "v185": {
+    "uk": "Кав’ярня на Подолі з вінтажними речами та невеликими подіями. Перевірте анонси зустрічей.",
+    "en": "A Podil coffee shop with vintage objects and small events. Check announcements for upcoming gatherings."
+  },
+  "v186": {
+    "uk": "Виставки про митців і письменників, які продовжували працювати за межами України.",
+    "en": "Exhibitions tell the stories of artists and writers who continued their work outside Ukraine."
+  },
+  "v187": {
+    "uk": "Приватна колекція мистецтва XX і XXI століть. Простежте, як змінювалися сюжети й техніки.",
+    "en": "Explore changing themes and techniques in a private collection of 20th- and 21st-century art."
+  },
+  "v188": {
+    "uk": "Незвичайний музей історії побуту. Моделі та предмети показують, як змінювалися уявлення про гігієну.",
+    "en": "This unusual museum of everyday life uses models and objects to trace changing ideas about hygiene."
+  },
+  "v189": {
+    "uk": "Історія Києва від княжої доби до сьогодення. Спробуйте знайти свій район на старих планах міста.",
+    "en": "Follow Kyiv’s history from the age of princes to today. Try finding your neighbourhood on old city maps."
+  },
+  "v190": {
+    "uk": "Історія моди крізь сукні, взуття й аксесуари. Придивіться до силуетів і деталей ручної роботи.",
+    "en": "Explore fashion history through dresses, shoes and accessories. Look closely at silhouettes and handmade details."
+  },
+  "v193": {
+    "uk": "Колекція українського мистецтва різних епох. Перед візитом перевірте, які зали відкриті та які екскурсії доступні.",
+    "en": "Explore Ukrainian art across the centuries. Check which galleries and guided tours are available before visiting."
+  },
+  "v196": {
+    "uk": "На території колишнього шовкового комбінату проходять фестивалі й маркети. Плануйте візит на дату конкретної події.",
+    "en": "The former silk mill hosts festivals and markets. Plan your visit around a specific event."
+  },
+  "v197": {
+    "uk": "Швидкий обід з українськими стравами. На лінії роздачі можна поєднати кілька невеликих порцій.",
+    "en": "Enjoy a quick Ukrainian lunch. Combine small portions of different dishes at the serving counter."
+  },
+  "v203": {
+    "uk": "Відкритий басейн на Печерську з доріжками по 50 метрів. Уточніть години вільного плавання й умови допуску.",
+    "en": "An outdoor pool in Pechersk with 50-metre lanes. Check public swim times and entry requirements."
+  },
+  "v205": {
+    "uk": "Близькосхідні страви й закуски для спільного столу. Зручно спробувати різні смаки компанією.",
+    "en": "Share Middle Eastern dishes and starters with friends to sample a variety of flavours."
+  },
+  "v206": {
+    "uk": "Парк на схилах біля Європейської площі. Звідси зручно продовжити прогулянку до пішохідного мосту.",
+    "en": "A hillside park near European Square. Continue your walk towards the pedestrian bridge."
+  },
+  "v211": {
+    "uk": "Музичні комедії й мюзикли з оркестром. Уточніть час антракту та завершення вистави.",
+    "en": "Musical comedies and musicals with an orchestra. Check the interval and finishing times."
+  },
+  "v213": {
+    "uk": "Старі вивіски, листи й побутові речі розповідають про мешканців Андріївського узвозу. Після музею знайдіть знайомі будинки на вулиці.",
+    "en": "Old signs, letters and everyday items tell stories of residents of Andriivskyi Descent. Look for familiar houses after your visit."
+  },
+  "v215": {
+    "uk": "Невелика галерея сучасного мистецтва. Завітайте на поточну виставку під час прогулянки старим містом.",
+    "en": "An intimate contemporary art gallery. Drop in for the current exhibition while exploring the old town."
+  },
+  "v218": {
+    "uk": "В афіші є танцювальні постановки й українська класика. Уточніть, на якій сцені відбудеться вистава.",
+    "en": "The programme includes dance and Ukrainian classics. Check which stage hosts your performance."
+  },
+  "v219": {
+    "uk": "Золоті бані добре видно із Софійської площі. Огляньте монастир із площі й пройдіть до Володимирської гірки.",
+    "en": "See the monastery’s golden domes from Sofiiska Square, then walk to Volodymyrska Hill."
+  },
+  "v221": {
+    "uk": "Кінопрем’єри в різних форматах. Перед купівлею квитка перевірте адресу зали й мову сеансу.",
+    "en": "New releases in several formats. Check the screening location and language before buying tickets."
+  },
+  "v222": {
+    "uk": "У відбудованій міській брамі збереглися фрагменти давніх стін. Угорі є оглядовий майданчик.",
+    "en": "See original wall fragments inside the reconstructed city gate and visit the viewing platform above."
+  },
+  "v231": {
+    "uk": "Парк із каскадом ставків і видом на собор. Пройдіть колом уздовж води.",
+    "en": "Follow a waterside loop past a series of ponds with views of the cathedral."
+  },
+  "v235": {
+    "uk": "Історичний кінотеатр з українськими фільмами. Шукайте в афіші спеціальні покази й зустрічі з авторами.",
+    "en": "A historic cinema showing Ukrainian films. Look for special screenings and filmmaker talks."
+  },
+  "v240": {
+    "uk": "Виставковий центр біля Європейської площі. У програмі бувають мистецькі виставки, лекції й дискусії.",
+    "en": "An exhibition centre by European Square with art shows, lectures and discussions."
+  },
+  "v242": {
+    "uk": "Рожевий інтер’єр, випічка й авторські десерти. Запитайте, що сьогодні є на вітрині.",
+    "en": "Pink interiors, pastries and signature desserts. Ask what’s in the display case today."
+  },
+  "v243": {
+    "uk": "Проводьте наукові досліди самостійно. Залиште час на кілька інтерактивних установок.",
+    "en": "Run your own science experiments. Allow time to try several interactive exhibits."
+  },
+  "v247": {
+    "uk": "Зали з оптичними ілюзіями. Приходьте вдвох, щоб по черзі фотографувати одне одного з потрібного ракурсу.",
+    "en": "Explore rooms of optical illusions with a friend so you can take turns photographing each other from the right angle."
+  },
+  "v249": {
+    "uk": "Сімейні програми на великій арені. Перед купівлею квитків перевірте перелік номерів і тривалість вистави.",
+    "en": "Family shows in a large arena. Check the acts and running time before buying tickets."
+  },
+  "v251": {
+    "uk": "Парк на схилах Дніпра із сезонними виставками квітів. Тематика й ціни змінюються протягом року.",
+    "en": "A park on the Dnipro slopes with seasonal flower shows. Themes and admission prices vary throughout the year."
+  },
+  "v253": {
+    "uk": "У залах музею зібрані рукописи й малюнки Шевченка. Для сімейного візиту уточніть розклад дитячих програм.",
+    "en": "See Shevchenko’s manuscripts and drawings. Check the children’s programme when planning a family visit."
+  },
+  "v260": {
+    "uk": "У купольній залі показують фільми про космос і музичні шоу. Квитки продаються на конкретний час.",
+    "en": "Watch a space film or music show projected across the dome. Tickets are timed."
+  },
+  "v262": {
+    "uk": "Кінозали в Ocean Plaza. Під час купівлі квитка виберіть формат проєкції та звуку.",
+    "en": "Cinema screens at Ocean Plaza. Choose the projection and sound format when booking."
+  },
+  "v264": {
+    "uk": "Кінотеатр з кількома форматами показу. Порівняйте мову, час початку й тип зали.",
+    "en": "A cinema with multiple screening formats. Compare languages, start times and auditorium types."
+  },
+  "v266": {
+    "uk": "Спортивний клуб із груповими заняттями. Наявність басейну й умови разового входу залежать від філії.",
+    "en": "A sports club offering group classes. Pool access and day passes vary by branch."
+  },
+  "v268": {
+    "uk": "Хінкалі й хачапурі на компанію. Для великої групи забронюйте стіл заздалегідь.",
+    "en": "Share khinkali and khachapuri. Book ahead for a large group."
+  },
+  "v269": {
+    "uk": "Рибний ресторан із чорноморською кухнею. Запитайте, яка сьогодні є риба та як її приготують.",
+    "en": "A seafood restaurant specialising in Black Sea cuisine. Ask about today’s fish and how it is prepared."
+  },
+  "v271": {
+    "uk": "Кондитерська з авторськими десертами. Завітайте на каву й оберіть тістечко з вітрини.",
+    "en": "A patisserie with signature desserts. Stop for coffee and pick a cake from the counter."
+  },
+  "v275": {
+    "uk": "Виставкові зали колишнього арсеналу. Перевірте програму заздалегідь, між виставками простір може бути закритий.",
+    "en": "Exhibition halls in a former arsenal. Check the programme as the venue may close between shows."
+  },
+  "v276": {
+    "uk": "Кінотеатр на Подолі. Крім звичайних сеансів, шукайте фестивальні покази й фільми мовою оригіналу.",
+    "en": "A Podil cinema with regular screenings, festival selections and films in their original language."
+  },
+  "v285": {
+    "uk": "Пройдіть пішохідним мостом від Володимирської гірки до Хрещатого парку. Із середини видно Дніпро, Поділ та острови.",
+    "en": "Walk across the bridge from Volodymyrska Hill to Khreshchatyi Park. Pause midway for views of the Dnipro, Podil and the islands."
+  },
+  "v286": {
+    "uk": "Пам’ятник на схилі Володимирської гірки. З майданчика поруч видно Дніпро й протилежний берег.",
+    "en": "A monument on Volodymyrska Hill. The nearby platform overlooks the Dnipro and its far bank."
+  },
+  "v287": {
+    "uk": "На набережній знайдіть маленьких бронзових засновників Києва. На свята їх іноді вдягають у костюми.",
+    "en": "Find the miniature bronze founders of Kyiv on the waterfront. They sometimes wear costumes for holidays."
+  },
+  "v290": {
+    "uk": "Пройдіться бульварною частиною Подолу. На сусідніх вулицях можна зробити зупинку на каву.",
+    "en": "Stroll along the boulevard in Podil and stop for coffee on a side street."
+  },
+  "v291": {
+    "uk": "Невеликий громадський сад на Подолі. Погляньте, як мешканці власноруч облаштували цей зелений куточок.",
+    "en": "A small community garden in Podil. See how residents created this green space themselves."
+  },
+  "v293": {
+    "uk": "Історія козацтва в портретах і документах. Екскурсія допоможе зрозуміти події гетьманської доби.",
+    "en": "Explore Cossack history through portraits and documents. A guided tour explains the era of the Hetmans."
+  },
+  "v294": {
+    "uk": "Почніть знайомство з Подолом на площі. Знайдіть старий корпус академії та павільйон фонтана «Самсон».",
+    "en": "Start exploring Podil on the square. Look for the old academy building and the Samson fountain pavilion."
+  },
+  "v295": {
+    "uk": "Бароковий павільйон зі скульптурою Самсона на Контрактовій площі. Роздивіться деталі даху й колон.",
+    "en": "A small Baroque pavilion with a statue of Samson on Kontraktova Square. Notice the roof and column details."
+  },
+  "v296": {
+    "uk": "Барокова церква над Подолом. З тераси видно узвіз і дахи старих будинків.",
+    "en": "A Baroque church above Podil. The terrace overlooks the descent and historic rooftops."
+  },
+  "v299": {
+    "uk": "Огляньте фасад палацу з відкритої частини парку. Доступ до будівлі може бути обмежений.",
+    "en": "View the palace façade from public areas of the park. Access to the building may be restricted."
+  },
+  "v301": {
+    "uk": "Японська кухня на Рейтарській. Поєднайте обід із прогулянкою дворами старого міста.",
+    "en": "Japanese food on Reitarska Street. Combine lunch with a walk through the old town’s courtyards."
+  },
+  "v304": {
+    "uk": "Зелений острів на Дніпрі. Від пішохідного мосту пройдіть уздовж берега заради панорами правобережних схилів.",
+    "en": "A green island in the Dnipro. Walk along the shore from the footbridge for a panorama of the right-bank hills."
+  },
+  "v311": {
+    "uk": "Археологічні знахідки й документи з історії України. Музей стоїть поблизу місця, де виник давній Київ.",
+    "en": "Discover archaeological finds and documents from Ukrainian history near the birthplace of ancient Kyiv."
+  },
+  "v312": {
+    "uk": "Українська кухня на Андріївському узвозі. Завітайте на обід між відвідинами музеїв Подолу.",
+    "en": "Stop for a Ukrainian lunch on Andriivskyi Descent between visits to Podil’s museums."
+  },
+  "v313": {
+    "uk": "Ресторан на Андріївському узвозі поєднує давні українські рецепти із сучасними кулінарними техніками.",
+    "en": "This restaurant on Andriivskyi Descent combines traditional Ukrainian recipes with modern cooking techniques."
+  },
+  "v314": {
+    "uk": "Доріжки на березі Дніпра та ігрові майданчики. Підійде для сімейної прогулянки чи пробіжки вздовж води.",
+    "en": "Paths and playgrounds along the Dnipro for a family walk or a riverside run."
+  },
+  "v316": {
+    "uk": "Пройдіть верхніми алеями від фунікулера до мосту. З оглядових майданчиків видно Поділ і Дніпро.",
+    "en": "Follow the upper paths from the funicular to the bridge for views of Podil and the Dnipro."
+  },
+  "v317": {
+    "uk": "Між виставковими павільйонами можна ходити пішки або їздити велосипедом. На окремі події потрібні квитки.",
+    "en": "Walk or cycle between exhibition pavilions. Some events require tickets."
+  },
+  "v318": {
+    "uk": "Запускайте експонати власноруч. Залиште час на досліди з механікою та світлом.",
+    "en": "Set exhibits in motion yourself. Leave time for experiments with mechanics and light."
+  },
+  "v319": {
+    "uk": "Меморіальний парк біля Лаври з краєвидами Дніпра. Для тихої прогулянки оберіть стежки вздовж схилу.",
+    "en": "A memorial park near the Lavra overlooking the Dnipro. Take the hillside paths for a quiet walk."
+  },
+  "v322": {
+    "uk": "Від нижньої станції фунікулера вийдіть до набережної. Тут зручно почати пішу прогулянку Подолом.",
+    "en": "Head to the waterfront from the lower funicular station. It’s a convenient starting point for a walk through Podil."
+  },
+  "v323": {
+    "uk": "Великий вуличний портрет льотчика. Найкраще його видно з протилежного боку вулиці.",
+    "en": "A large street portrait of a pilot, best viewed from across the road."
+  },
+  "v324": {
+    "uk": "Замість формул на дошці розв’язуйте геометричні головоломки й перевіряйте математичні закономірності на інтерактивних моделях.",
+    "en": "Explore maths beyond the blackboard with geometry puzzles and interactive models that let you test patterns."
+  },
+  "v331": {
+    "uk": "Узвіз поєднує Верхнє місто з Подолом. Взуйте зручне взуття для бруківки й зазирніть до галерей дорогою.",
+    "en": "The descent connects the Upper Town to Podil. Wear comfortable shoes for the cobblestones and visit galleries along the way."
+  },
+  "v332": {
+    "uk": "Разом із незрячим гідом пройдіть знайомими міськими просторами в повній темряві, орієнтуючись за звуками, запахами й дотиком. Потрібен попередній запис.",
+    "en": "Explore familiar city spaces in complete darkness with a blind guide, using sound, smell and touch to navigate. Advance booking is required."
+  },
+  "v336": {
+    "uk": "Кав’ярня займає кілька поверхів вежі. Підніміться на терасу, якщо вона відкрита для відвідувачів.",
+    "en": "The café spans several floors of a tower. Head up to the terrace if it’s open to visitors."
+  },
+  "v337": {
+    "uk": "Футуристичну будівлю біля Либідської добре видно з площі. Придивіться до конструкції навислої круглої зали.",
+    "en": "View this futuristic building near Lybidska from the square. Notice how its circular hall projects outwards."
+  },
+  "v341": {
+    "uk": "Мотузкові траси різної складності. Перед купівлею квитків уточніть обмеження за зростом і віком.",
+    "en": "Ropes courses of varying difficulty. Check height and age limits before buying tickets."
+  },
+  "v342": {
+    "uk": "Парк активного відпочинку зі спортивними майданчиками. Умови прокату й розклад залежать від виду спорту.",
+    "en": "An outdoor recreation park with a range of sports facilities. Rental terms and session times vary by sport."
+  },
+  "v345": {
+    "uk": "Рухомі моделі динозаврів у Гідропарку. Перед поїздкою з дітьми перевірте сезонний графік.",
+    "en": "See moving dinosaur models in Hydropark. Check seasonal opening hours before bringing children."
+  },
+  "v35": {
+    "uk": "Центр сучасного мистецтва з великими виставковими залами. Програма змінюється, тож заздалегідь перегляньте тему виставки.",
+    "en": "A contemporary art centre with large galleries. The programme changes, so check the current exhibition before visiting."
+  },
+  "v351": {
+    "uk": "Скульптурний човен із засновниками міста на тлі Дніпра. Для загального кадру відійдіть до протилежного краю майданчика.",
+    "en": "See Kyiv’s founders in a sculpted boat against the Dnipro. Step back to the far side of the plaza for a wide shot."
+  },
+  "v352": {
+    "uk": "В особняку родини Ханенків зібрано колекцію світового мистецтва. Уточніть, які твори зараз виставлено.",
+    "en": "The Khanenko family mansion houses art from around the world. Check which works are currently on display."
+  },
+  "v354": {
+    "uk": "Спробуйте київську перепічку — сосиску в смаженому тісті. Швидкий перекус на прогулянці Хрещатиком.",
+    "en": "Try Kyiv’s perepichka, a sausage wrapped in fried dough, for a quick snack on Khreshchatyk."
+  },
+  "v357": {
+    "uk": "Від пам’ятника княгині Ользі пройдіть до монастирської дзвіниці. Через площу пролягає шлях до фунікулера.",
+    "en": "Walk from the Princess Olha monument to the monastery bell tower. The route to the funicular crosses the square."
+  },
+  "v36": {
+    "uk": "Великий сад на схилах над Дніпром. Оберіть ділянку за сезоном і завітайте на оглядовий майданчик.",
+    "en": "Explore a large hillside garden overlooking the Dnipro. Pick a section suited to the season and visit the viewpoint."
+  },
+  "v361": {
+    "uk": "Крихітні роботи розглядають крізь збільшувальні прилади. Знайдіть композиції, які вміщуються у вушку голки.",
+    "en": "Use magnifiers to see tiny artworks. Look for compositions small enough to fit inside the eye of a needle."
+  },
+  "v362": {
+    "uk": "Музей розповідає про Чорнобильську катастрофу. За даними путівника, його тимчасово закрито. Уточніть дату відкриття.",
+    "en": "The museum documents the Chornobyl disaster. The guide reports a temporary closure. Check the reopening date."
+  },
+  "v363": {
+    "uk": "Кримськотатарська кухня. Порівняйте чебуреки з янтиками, які готують на сухій пательні.",
+    "en": "Try Crimean Tatar cooking. Compare fried chebureki with yantyki cooked in a dry pan."
+  },
+  "v364": {
+    "uk": "Неоготичний костел із двома вежами. Фасад зручно розглядати з Великої Васильківської.",
+    "en": "A Neo-Gothic church with twin towers. View the façade from Velyka Vasylkivska Street."
+  },
+  "v365": {
+    "uk": "Спостерігайте за різними видами медуз у підсвічених акваріумах. Вимкніть спалах під час зйомки.",
+    "en": "Watch different species of jellyfish swim in illuminated tanks. Turn off your camera flash."
+  },
+  "v366": {
+    "uk": "Крамниця й кафе з шоколадом ручної роботи. Спробуйте гарячий шоколад або оберіть цукерки на подарунок.",
+    "en": "A café and shop selling handmade chocolate. Try hot chocolate or pick out chocolates as a gift."
+  },
+  "v39": {
+    "uk": "У квартирі поета Павла Тичини збереглася обстановка кабінету. Екскурсія пов’яже речі й книжки з життям автора.",
+    "en": "Poet Pavlo Tychyna’s study retains its original furnishings. A tour connects his books and belongings to his life."
+  },
+  "v4": {
+    "uk": "Кінний пам’ятник у центрі Софійської площі. Обійдіть його, щоб побачити, як змінюється тло між двома дзвіницями.",
+    "en": "Circle the equestrian monument in Sofiiska Square to see the backdrop shift between two bell towers."
+  },
+  "v41": {
+    "uk": "Кафе з терасою для сніданку або обіду. У меню європейські страви, а ввечері тут зустрічаються з друзями.",
+    "en": "Enjoy European dishes on the terrace for breakfast or lunch, or meet friends here in the evening."
+  },
+  "v47": {
+    "uk": "Бургерна з меню за мотивами різних штатів США. Замовте два різні бургери на двох і порівняйте начинки.",
+    "en": "A burger menu inspired by different US states. Split two burgers with a friend to compare toppings."
+  },
+  "v49": {
+    "uk": "Кав’ярня зі спешелті-зерном. Попросіть баристу підібрати спосіб заварювання до вашого смаку.",
+    "en": "A speciality coffee shop. Ask the barista to suggest a brewing method that suits your taste."
+  },
+  "v5": {
+    "uk": "Біля Михайлівського собору знайдіть білу скульптурну групу й роздивіться постаті обабіч княгині.",
+    "en": "Find the white sculptures near Saint Michael’s Cathedral and look at the figures on either side of the princess."
+  },
+  "v52": {
+    "uk": "Велика спортивна арена в центрі. Доступ на трибуни залежить від розкладу подій і правил організаторів.",
+    "en": "A large sports arena in central Kyiv. Access to the stands depends on events and organisers’ rules."
+  },
+  "v53": {
+    "uk": "Сповільніть крок і пошукайте найстаріші дерева вздовж паркових доріжок. Гарне місце для тихої прогулянки.",
+    "en": "Slow down and look for the oldest trees along the park paths. A good spot for a quiet walk."
+  },
+  "v54": {
+    "uk": "Невеликий парк навпроти червоного корпусу університету. Поєднайте прогулянку з музеями на Терещенківській.",
+    "en": "A small park opposite the red university building. Pair your walk with museums on Tereshchenkivska Street."
+  },
+  "v55": {
+    "uk": "Центр сучасного мистецтва біля Бессарабської площі. Виставки змінюються, тож перевірте програму та дати монтажу.",
+    "en": "A contemporary art centre near Bessarabska Square. Check the programme and installation dates between exhibitions."
+  },
+  "v56": {
+    "uk": "Благодійний блошиний ринок на Подолі з вінтажним одягом і речами для дому. Проводиться в окремі дні.",
+    "en": "A charity flea market in Podil with vintage clothing and homeware. Held on selected dates."
+  },
+  "v57": {
+    "uk": "Ряди з роботами майстрів на Андріївському узвозі. Роздивіться кераміку, прикраси й невеликі графічні роботи.",
+    "en": "Browse stalls on Andriivskyi Descent for handmade ceramics, jewellery and small prints."
+  },
+  "v58": {
+    "uk": "Стадіон біля входу в парк. Перевірте календар ігор і правила допуску глядачів, якщо хочете потрапити на арену.",
+    "en": "A stadium by the park entrance. Check the match calendar and spectator admission rules before visiting the arena."
+  },
+  "v6": {
+    "uk": "Оздоблення житлового під’їзду нагадує палацові інтер’єри. Огляд можливий лише за згодою мешканців. Не намагайтеся зайти, якщо двері зачинені.",
+    "en": "This residential entrance resembles a palace interior. Visit only with residents’ permission. Do not try to enter if the door is closed."
+  },
+  "v60": {
+    "uk": "Італійська кухня для сімейного обіду. Піца й паста підійдуть компанії з різними смаками.",
+    "en": "Italian food for a family lunch. Pizza and pasta work well for a group with different tastes."
+  },
+  "v61": {
+    "uk": "Чайна з фермерськими чаями з Юньнаню. Виділіть час на кілька заварювань і спробуйте чай без добавок.",
+    "en": "A tea house serving farm-grown teas from Yunnan. Allow time for several infusions and taste the tea on its own."
+  },
+  "v62": {
+    "uk": "Кав’ярня зі спешелті-зерном. Запитайте про сьогоднішню фільтр-каву й оберіть до неї випічку.",
+    "en": "A speciality café. Ask about today’s filter coffee and choose a pastry to go with it."
+  },
+  "v63": {
+    "uk": "З ресторану видно Хрещатик. Завітайте на сімейний обід із європейськими стравами після прогулянки центром.",
+    "en": "Enjoy a family lunch of European dishes overlooking Khreshchatyk after walking around the centre."
+  },
+  "v64": {
+    "uk": "Сніданки протягом дня й вітрина десертів у ЦУМі. Зручна зупинка після прогулянки Хрещатиком.",
+    "en": "All-day breakfasts and a dessert counter at TSUM. Take a break after walking along Khreshchatyk."
+  },
+  "v66": {
+    "uk": "Кафе китайської кухні. Замовте кілька страв на всіх, щоб спробувати різні соуси й текстури.",
+    "en": "A Chinese café. Share several dishes to try different sauces and textures."
+  },
+  "v68": {
+    "uk": "Кав’ярня в старому дворі біля Золотих воріт. Зупиніться на перепочинок дорогою з Рейтарської.",
+    "en": "A coffee shop in an old courtyard near the Golden Gate. Stop for a break on your way from Reitarska Street."
+  },
+  "v69": {
+    "uk": "Тут готують спешелті-каву й сніданки весь день. Візьміть напій із собою на прогулянку.",
+    "en": "Enjoy speciality coffee and all-day breakfast, or take a drink on your walk."
+  },
+  "v76": {
+    "uk": "У дендропарку знайдіть хвойні алеї й тюльпанове дерево. Навесні та влітку порівняйте квітучі ділянки.",
+    "en": "Look for conifer avenues and the tulip tree in the arboretum. Compare flowering sections in spring and summer."
+  },
+  "v77": {
+    "uk": "Камерний театр на Андріївському узвозі. Через невелику залу квитки на обрану виставу варто шукати заздалегідь.",
+    "en": "An intimate theatre on Andriivskyi Descent. The auditorium is small, so look for tickets early."
+  },
+  "v78": {
+    "uk": "На сцені чергуються класичні п’єси й сучасна драматургія. Перевірте тривалість і вікові рекомендації.",
+    "en": "The stage alternates between classic and contemporary plays. Check running times and age guidance."
+  },
+  "v79": {
+    "uk": "Лялькові вистави для різного віку. Для сімейного походу врахуйте тривалість і рекомендації театру.",
+    "en": "Puppet shows for different ages. Choose a family performance by running time and the theatre’s recommendations."
+  },
+  "v8": {
+    "uk": "Київський особняк із фасадом кольору шоколаду. Порівняйте оформлення залів різних епох і подивіться тимчасові виставки.",
+    "en": "A Kyiv mansion with a chocolate-coloured façade. Compare rooms from different eras and explore temporary exhibitions."
+  },
+  "v84": {
+    "uk": "Галерея сучасного українського мистецтва. Виставки часто порушують суспільні теми й регулярно змінюються.",
+    "en": "A gallery of contemporary Ukrainian art with regularly changing exhibitions that often explore social issues."
+  },
+  "v9": {
+    "uk": "Від дзвіниці Софії пройдіть до пам’ятника Хмельницькому. Звідти відкривається вид уздовж Володимирського проїзду.",
+    "en": "Walk from Saint Sophia’s bell tower to the Khmelnytskyi monument for a view along Volodymyrskyi Passage."
+  },
+  "v93": {
+    "uk": "Вегетаріанське меню й книжкові полиці. Оберіть книжку й затримайтеся на чай після обіду.",
+    "en": "Vegetarian dishes and bookshelves. Pick a book and linger over tea after lunch."
+  },
+  "v96": {
+    "uk": "В історичному особняку розміщена колекція живопису. Перевірте, які зали й тимчасові виставки доступні сьогодні.",
+    "en": "A historic mansion houses a painting collection. Check which rooms and temporary exhibitions are open today."
+  },
+  "v99": {
+    "uk": "У підводному тунелі морські мешканці пропливають над головою. Під час візиту з дітьми залиште час і на маленькі акваріуми.",
+    "en": "Watch sea creatures swim overhead in the underwater tunnel. Leave time for the smaller tanks when visiting with children."
+  }
+}
