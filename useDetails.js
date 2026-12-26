@@ -84,7 +84,7 @@ export function useDetails(place) {
   const [detail, update] = useState();
   const key = place ? language + ":" + place.id : null;
   useEffect(() => {
-    if (!place?.auto || place.guide || cache.has(key)) return;
+    if (!place?.auto || place.community || place.guide || cache.has(key)) return;
     const c = new AbortController();
     const timer = setTimeout(() => c.abort(), 8500);
     const start = setTimeout(

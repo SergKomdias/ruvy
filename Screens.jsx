@@ -136,7 +136,7 @@ export function Welcome({ profile, done }) {
     </section>
   );
 }
-export function Profile({ profile, update, saved, open }) {
+export function Profile({ profile, update, saved, open, go }) {
   return (
     <div className="profileBody">
       <div className="profileHero">
@@ -151,6 +151,16 @@ export function Profile({ profile, update, saved, open }) {
         </div>
       </div>
       <div className="settings">
+        <button className="row" onClick={() => go("Мой дневник")}>
+          <Compass />
+          {tr("Мой дневник")}
+          <CaretRight />
+        </button>
+        <button className="row" onClick={() => go("Сообщество")}>
+          <User />
+          {tr("Сообщество")}
+          <CaretRight />
+        </button>
         <Preferences profile={profile} update={update} />
         <p>{tr("Изменения сохраняются на этом устройстве.")}</p>
         <button className="row" onClick={() => open("Избранное")}>
@@ -167,7 +177,7 @@ export function Profile({ profile, update, saved, open }) {
     </div>
   );
 }
-export function Popular({ card, items }) {
+export function Popular({ card, items, go }) {
   const sorted = [7, 0, 4, 6, 1, 10, 2, 8, 3, 11]
     .map((i) => items.find((p) => p.id === i))
     .filter(Boolean);
@@ -181,6 +191,13 @@ export function Popular({ card, items }) {
   return (
     <div className="popularBody">
       <h1>{tr("Популярное")}</h1>
+      <div className="wrap popularLinks">
+        {["Афиша", "Вместе", "План на день", "Свайпы"].map((t) => (
+          <button key={t} className="pill" onClick={() => go(t)}>
+            {tr(t)}
+          </button>
+        ))}
+      </div>
       <button className="feature" onClick={() => card(sorted[0])}>
         <img src={sorted[0].photo} alt={tr("")} />
         <span>

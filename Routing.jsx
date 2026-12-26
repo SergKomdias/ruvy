@@ -139,6 +139,7 @@ export async function requestRoute(
   return result;
 }
 export function Routing({
+  share,
   route,
   setRoute,
   api,
@@ -225,6 +226,9 @@ export function Routing({
         </button>
       </div>
       <div className="routeDetails">
+        <button className="sendTrip" onClick={share}>
+          {tr("Поделиться маршрутом")}
+        </button>
         <button className="routeSummary" onClick={() => expand(!expanded)}>
           <span>
             {tr(

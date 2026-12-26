@@ -1,3 +1,5 @@
+import { Layers } from "./MapExtras";
+import { Star } from "@phosphor-icons/react";
 import { tr } from "./locale";
 import { places } from "./places";
 import footprints from "./footprints.json";
@@ -228,7 +230,31 @@ function style(dark, active) {
     layers,
   };
 }
-function Pin({ map, p, select, number }) {
+function Pin({ map, p, select, number, x }) {
+  const timer = useRef(),
+    long = useRef(false),
+    stat = x.feed.stats[p.id],
+    rating = stat
+      ? (stat.total / stat.count).toFixed(1)
+      : x.diary.find((d) => d.id === p.id)?.rating;
+  function cancel() {
+    clearTimeout(timer.current);
+  }
+  useEffect(() => cancel, []);
+  function preview(e) {
+    if (p.members || number) return;
+    cancel();
+    long.current = false;
+    const touch = e.pointerType === "touch";
+    timer.current = setTimeout(
+      () => {
+        long.current = touch;
+        x.peek(p);
+      },
+      touch ? 490 : 320,
+    );
+  }
+
   const [el] = useState(() => document.createElement("div"));
   useEffect(() => {
     let m = new Marker({ element: el, anchor: "bottom" })
@@ -241,8 +267,36 @@ function Pin({ map, p, select, number }) {
       className={"pin" + (p.members ? " cluster" : "")}
       title={p.name}
       aria-label={p.name}
-      onClick={() => select(p)}
+      onPointerEnter={(e) => {
+        if (e.pointerType === "mouse") preview(e);
+      }}
+      onPointerDown={(e) => {
+        long.current = false;
+        if (e.pointerType === "touch") preview(e);
+      }}
+      onPointerUp={cancel}
+      onPointerLeave={cancel}
+      onPointerCancel={cancel}
+      onContextMenu={(e) => e.preventDefault()}
+      onClick={() => {
+        if (!long.current) select(p);
+        long.current = false;
+      }}
     >
+      {!number &&
+        !p.members &&
+        x.layers.labels &&
+        (map.getZoom() >= 15 || rating > 0) && (
+          <span className="pinCost">
+            {rating > 0 && (
+              <>
+                <Star weight="fill" />
+                {rating} ·{" "}
+              </>
+            )}
+            {p.cost ? "≈ " + p.cost + " " + tr("грн") : tr("Бесплатно")}
+          </span>
+        )}
       {number && <span className="sequence">{number}</span>}
       <svg viewBox="0 0 60 82">
         <defs>
@@ -329,6 +383,7 @@ function group(map, items) {
   });
 }
 export default function City({
+  x,
   active,
   dark,
   select,
@@ -541,9 +596,11 @@ export default function City({
   return (
     <>
       <div className="city" ref={box} />
+      <Layers map={map} x={x} route={route} dark={dark} />
       {map &&
         pins.map((p, i) => (
           <Pin
+            x={x}
             key={p.id}
             map={map}
             p={p}

@@ -1,3 +1,12 @@
+import { Journey, useJourney, VenueTools } from "./Journey";
+import { Preview } from "./MapExtras";
+import {
+  Compass,
+  MapTrifold,
+  ShieldCheck,
+  UsersThree,
+  CalendarDots,
+} from "@phosphor-icons/react";
 import {
   tr,
   preference,
@@ -186,6 +195,7 @@ function App() {
     dark = theme === "Тёмная" || (theme === "Авто" && sys);
   const [page, setPage] = useState("Мир"),
     [ready, finish] = useLocal("welcome-v2", false);
+  const extra = useJourney(ready, open);
   const [group, setGroup] = useState([]),
     [previousCard, setPreviousCard] = useState(null);
   const [route, setRoute] = useState(null),
@@ -257,6 +267,7 @@ function App() {
   const api = useRef(),
     timer = useRef();
   function open(p) {
+    extra.peek(null);
     setPreviousCard(null);
     if (p) setRoute(null);
 
@@ -273,6 +284,7 @@ function App() {
     V("");
   }
   function card(p) {
+    extra.peek(null);
     setRoute(null);
 
     D("");
@@ -377,10 +389,29 @@ function App() {
   );
   const combined = React.useMemo(() => {
     const byId = new Map(catalogue.map((p) => [p.id, p]));
+    for (const p of extra.feed.places)
+      byId.set(
+        p.id,
+        hydrate({
+          id: p.id,
+          xy: p.xy,
+          name: p.title,
+          address: p.address,
+          category: p.category,
+          description: p.text,
+          photo: p.photo,
+          community: true,
+        }),
+      );
+
     for (const v of [...bookmarks, ...found])
       if (!byId.has(v.id)) byId.set(v.id, hydrate(v));
     return [...byId.values()];
-  }, [bookmarks, found]);
+  }, [bookmarks, found, extra.feed.places]);
+  const byId = React.useMemo(
+    () => new Map(combined.map((p) => [String(p.id), p])),
+    [combined],
+  );
   const learned = React.useMemo(
     () => learn(history, profile.likes, saved, combined),
     [history, profile, saved, combined],
@@ -426,7 +457,18 @@ function App() {
       remember((old) => record(old, panel, spent / 1000, action));
     };
   }, [panel]);
+  const affinities = React.useMemo(() => {
+    const a = Array(10).fill(0);
+    for (const [id, yes] of Object.entries(extra.swipes)) {
+      const p = byId.get(id);
+      if (p) a[p.category] += yes ? 2 : -1;
+    }
+    return a.map((v) => Math.max(-6, Math.min(8, v)));
+  }, [extra.swipes, byId]);
   const score = (p) =>
+    affinities[p.category] +
+    (extra.swipes[p.id] === true ? 7 : extra.swipes[p.id] === false ? -25 : 0) +
+    (extra.weather?.precipitation > 0 && !p.outdoor ? 6 : 0) +
     (votes.get(p.id) === 1 ? 12 : 0) +
     (learned.boost.get(topic(p)) || 0) +
     rank(p, profile, from, saved) +
@@ -443,7 +485,19 @@ function App() {
         .map((p) => [p, score(p), distance(p.xy, from)])
         .sort((a, b) => (nearby ? a[2] - b[2] : b[1] - a[1]))
         .map((a) => a[0]),
-    [combined, filters, saved, profile, from, childAge, nearby, learned, votes],
+    [
+      combined,
+      filters,
+      saved,
+      profile,
+      from,
+      childAge,
+      nearby,
+      learned,
+      votes,
+      affinities,
+      extra.weather,
+    ],
   );
   function plan(items) {
     let last = from,
@@ -550,13 +604,13 @@ function App() {
       a = options.length ? options : pins;
     return a[Math.floor(Math.random() * Math.min(35, a.length))];
   }
-  const openRoute = (items, back = false) => {
+  const openRoute = (items, back = false, driving = car) => {
     open("Мир");
     setRoute({
       items,
       origin: from,
       back,
-      car,
+      car: driving,
       label:
         origin === "geo"
           ? "Моя позиция"
@@ -680,6 +734,27 @@ function App() {
       </div>
     );
   }
+  const x = {
+    ...extra,
+    byId,
+    api,
+    card,
+    open,
+    openRoute,
+    geo,
+    locate,
+    cat,
+    from,
+    people,
+    budget,
+    hours,
+    eligible,
+    available,
+    saved,
+    fromLabel:
+      catalogue.find((p) => String(p.id) === origin)?.name ||
+      "Майдан Независимости",
+  };
   const n =
     filters.length + Number(!!budget) + Number(!!hours) + Number(!!limit);
   return (
@@ -744,6 +819,7 @@ function App() {
           </header>
           <section className="world" hidden={page !== "Мир"}>
             <City
+              x={x}
               dark={dark}
               active={
                 route
@@ -768,6 +844,7 @@ function App() {
             />
             {route ? (
               <Routing
+                share={() => extra.shareTrip(route)}
                 route={route}
                 setRoute={setRoute}
                 api={api}
@@ -808,6 +885,20 @@ function App() {
                     );
                   })}
                 </Rail>
+                <div className="journeyLaunch">
+                  <button className="pill" onClick={() => extra.go("Открытия")}>
+                    <Compass weight="fill" />
+                    {tr("Открытия")}
+                  </button>
+                  <button
+                    className="round"
+                    aria-label={tr("Слои карты")}
+                    onClick={() => extra.go("Слои карты")}
+                  >
+                    <MapTrifold />
+                  </button>
+                </div>
+                <Preview x={x} />
                 <div className="controls">
                   <div>
                     <button
@@ -843,13 +934,14 @@ function App() {
             <section className="tabPage fade" key={page}>
               {page === "Профиль" ? (
                 <Profile
+                  go={extra.go}
                   profile={profile}
                   update={P}
                   saved={saved}
                   open={open}
                 />
               ) : (
-                <Popular card={card} items={available} />
+                <Popular go={extra.go} card={card} items={available} />
               )}
             </section>
           )}
@@ -898,7 +990,11 @@ function App() {
                         open("Мир");
                         if (page === "Мир") {
                           focusOn(null);
-                          api.current.easeTo(home());
+                          api.current.easeTo(
+                            extra.layers.flat
+                              ? { ...home(), pitch: 0 }
+                              : home(),
+                          );
                         } else
                           requestAnimationFrame(() => api.current.resize());
                       } else open(name);
@@ -922,14 +1018,35 @@ function App() {
                   className="round"
                   aria-label={tr("Назад")}
                   onClick={(e) =>
-                    previousCard
-                      ? (O(previousCard), D(""), setPreviousCard(null))
-                      : prev
-                        ? back()
-                        : e.currentTarget
-                            .closest("dialog")
-                            .querySelector(".handle")
-                            .click()
+                    !p &&
+                    extra.parent &&
+                    [
+                      "Подобрать отдых",
+                      "Вместе",
+                      "Мой дневник",
+                      "Свайпы",
+                      "Слои карты",
+                      "Транспорт",
+                      "Укрытия",
+                      "Афиша",
+                      "Сообщество",
+                      "Новая подборка",
+                      "План на день",
+                      "Отзывы",
+                      "Добавить место",
+                      "Секретные места",
+                      "Антискука",
+                      "Установить ruvi",
+                    ].includes(panel)
+                      ? extra.go("Открытия")
+                      : previousCard
+                        ? (O(previousCard), D(""), setPreviousCard(null))
+                        : prev
+                          ? back()
+                          : e.currentTarget
+                              .closest("dialog")
+                              .querySelector(".handle")
+                              .click()
                   }
                 >
                   <ArrowLeft />
@@ -965,9 +1082,12 @@ function App() {
                   </button>
                 )}
               </div>
+              <Journey x={x} mode={panel} />
               {panel === "Меню" && (
                 <>
                   {[
+                    ["Открытия", Compass],
+                    ["Укрытия", ShieldCheck],
                     ["Профиль", User],
                     ["Избранное", Heart],
                     ["Рекомендации", Sparkle],
@@ -1411,6 +1531,12 @@ function App() {
                     {tr(" мин")}
                   </h3>
                   <p>{p.description}</p>
+                  {p.community && (
+                    <small>
+                      {tr("Добавлено участником. Данные не проверены.")}
+                    </small>
+                  )}
+                  <VenueTools x={x} p={p} />
                   <small className="hours">
                     <Clock />
                     {tr(p.hours)}
@@ -1434,7 +1560,7 @@ function App() {
                         api.current.easeTo({
                           center: p.xy,
                           zoom: 17.6,
-                          pitch: 42,
+                          pitch: extra.layers.flat ? 0 : 42,
                           duration: 720,
                         });
                       });
@@ -1529,3 +1655,5 @@ function App() {
   );
 }
 createRoot(document.getElementById("root")).render(<App />);
+if (import.meta.env.PROD && "serviceWorker" in navigator)
+  navigator.serviceWorker.register("/sw.js").catch(() => {});
