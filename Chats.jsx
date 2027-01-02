@@ -1,4 +1,3 @@
-import { moveDraft } from "./sendMotion";
 import { WallpaperButton, useWallpaper } from "./Wallpapers";
 import { PresenceLine, MemberStatus, onlineSummary } from "./Presence";
 import { MessageStatus } from "./MessageStatus";
@@ -697,7 +696,7 @@ function Thread({ x }) {
   const [pending, Pending] = useState(null);
   const sentKeys = useRef(new Map()),
     activeTool = useRef(tool),
-    origin = useRef(null);
+    beforeSendScroll = useRef(null);
   activeTool.current = tool;
   const seq = useRef(0),
     scroll = useRef(),
@@ -774,29 +773,44 @@ function Thread({ x }) {
   React.useLayoutEffect(() => {
     if (pinned.current && scroll.current)
       scroll.current.scrollTop = scroll.current.scrollHeight;
-    const start = origin.current;
-    if (!start || !pending) return;
-    origin.current = null;
-    const el = scroll.current?.querySelector(".messageRow:last-child .bubble");
-    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const end = el.getBoundingClientRect();
-    const shift = scroll.current.scrollTop - start.scroll;
-    if (shift > 0 && shift < scroll.current.clientHeight) {
-      const visible = scroll.current.getBoundingClientRect();
-      for (const prev of [
-        ...scroll.current.querySelectorAll(".messageRow"),
-      ].slice(-16, -1)) {
-        if (prev.getBoundingClientRect().bottom + shift >= visible.top)
-          prev.animate(
-            [
-              { transform: "translateY(" + shift + "px)" },
-              { transform: "none" },
-            ],
-            { duration: 410, easing: "ease-in-out" },
-          );
-      }
+    const before = beforeSendScroll.current;
+    if (before === null || !pending) return;
+    beforeSendScroll.current = null;
+    const log = scroll.current;
+    const row = log?.lastElementChild;
+    if (
+      !row?.matches(".messageRow.mine") ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
+
+    // Telegram Web A's live-tail motion. Animate the actual row once, even
+    // when the optimistic message gets its server ID during the transition.
+    const timing = { duration: 200, easing: "ease-out" };
+    const lift = (node, distance) =>
+      node.animate(
+        [
+          { transform: "translateY(" + distance + ")" },
+          { transform: "translateY(0)" },
+        ],
+        timing,
+      );
+    lift(row, "2rem");
+    const shift = log.scrollTop - before;
+    if (shift <= 0 || shift >= log.clientHeight) return;
+    const distance = Math.min(
+      shift,
+      2 * parseFloat(getComputedStyle(document.documentElement).fontSize),
+    );
+    const top = log.getBoundingClientRect().top;
+    for (
+      let node = row.previousElementSibling;
+      node;
+      node = node.previousElementSibling
+    ) {
+      if (node.getBoundingClientRect().bottom + distance < top) break;
+      lift(node, distance + "px");
     }
-    moveDraft(el, start);
   }, [latest, tool, pending]);
   useEffect(() => {
     if (menu)
@@ -844,21 +858,7 @@ function Thread({ x }) {
     if (!editing) {
       ++seq.current;
       pinned.current = true;
-      const draft = scroll.current
-        .closest(".thread")
-        .querySelector(".draftBox");
-      const rect = (draft || scroll.current).getBoundingClientRect();
-      const fromDraft = !!(clear && draft && !context);
-      origin.current = {
-        left: rect.left,
-        top: rect.top,
-        width: rect.width,
-        height: rect.height,
-        color: draft ? getComputedStyle(draft).backgroundColor : null,
-        fromDraft,
-        ink: draft ? getComputedStyle(draft).color : null,
-        scroll: scroll.current.scrollTop,
-      };
+      beforeSendScroll.current = scroll.current.scrollTop;
       Pending({
         ...body,
         id: clientKey,

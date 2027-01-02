@@ -1524,22 +1524,3 @@ main .tabPage.chatting {
     }
   }
 }
-.sendFlight {
-  position: absolute;
-  z-index: 5;
-  left: 0;
-  top: 0;
-  overflow: hidden;
-  pointer-events: none;
-  contain: layout paint;
-  border-radius: 21px;
-  will-change: transform;
-}
-.sendFlight .bubble {
-  width: 100%;
-  position: absolute;
-  left: 0;
-  top: 0;
-  max-width: none;
-  box-shadow: none;
-}
