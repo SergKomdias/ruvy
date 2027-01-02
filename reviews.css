@@ -1,0 +1,253 @@
+.visitFold {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.42s var(--ease),
+    opacity 0.32s ease;
+  overflow-anchor: none;
+}
+.visitFold > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.visitFold.open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.visitForm {
+  transform: translateY(-12px);
+  transition: transform 0.4s var(--ease);
+}
+.open .visitForm {
+  transform: none;
+}
+.visitHeading,
+.reviewBy,
+.reviewCredit,
+.reviewFilters,
+.ratingSources,
+.publicCheck,
+.reviewSort,
+.reviewPhotos {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.visitHeading,
+.reviewBy {
+  justify-content: space-between;
+}
+.visitHeading button {
+  height: 36px;
+  width: 36px;
+}
+.visitForm .stars {
+  justify-content: space-between;
+  color: #e8ad00;
+  max-width: 280px;
+}
+.visitForm .stars button {
+  width: 42px;
+  height: 44px;
+}
+.visitForm .primary,
+.reviews .primary {
+  margin: 12px 0 4px;
+}
+.visitForm .publicCheck {
+  cursor: pointer;
+  font-size: 14px;
+  margin: 12px 0;
+}
+.visitForm input[type="checkbox"] {
+  appearance: auto;
+  width: 20px;
+  height: 20px;
+  accent-color: #ffcf00;
+  padding: 0;
+  margin: 0;
+  flex: none;
+}
+.reviewPhotos {
+  overflow: auto;
+  max-width: 100%;
+  margin: 9px 0;
+  scroll-snap-type: x proximity;
+}
+.reviewPhotos > div {
+  position: relative;
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+.reviewPhotos > div > button:first-child img {
+  height: 100px;
+  width: 114px !important;
+  object-fit: cover;
+  border-radius: 15px;
+}
+.reviewPhotos > div > button + button,
+.reviewViewer > button {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  width: 30px;
+  height: 30px;
+  background: #111c;
+  color: #fff;
+  border-radius: 50%;
+}
+.reviewViewer {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: 94vw;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: white;
+  overflow: visible;
+}
+.reviewViewer::backdrop {
+  background: #08090bee;
+}
+.reviewViewer > div {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 12px;
+}
+.journeyItem .reviewViewer img:not(.result img) {
+  width: 100%;
+  max-height: 76dvh;
+  object-fit: contain;
+}
+.ratingSources {
+  overflow: auto;
+  padding-bottom: 8px;
+}
+.ratingSources > * {
+  background: var(--soft);
+  padding: 13px 15px;
+  border-radius: 18px;
+  flex: 1;
+  white-space: nowrap;
+  min-width: max-content;
+}
+.ratingSources b,
+.ratingSources span,
+.reviewBy span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+}
+.ratingSources span {
+  margin-top: 5px;
+  font-size: 17px;
+  font-weight: 700;
+}
+.ratingSources svg,
+.reviewBy svg,
+.reviewCredit svg {
+  width: 16px;
+  height: 16px;
+}
+.ratingSources span svg,
+.reviewBy svg {
+  color: #e9ad00;
+}
+.reviewSort {
+  margin: 12px 0;
+}
+.reviewSort select {
+  font-size: 14px;
+  flex: 1;
+  min-width: 0;
+  padding: 0 10px;
+  border-radius: 15px;
+  height: 44px;
+}
+.reviewFilters {
+  overflow: auto;
+  padding-bottom: 12px;
+}
+.reviewFilters .pill {
+  flex: none;
+  padding: 0 12px;
+  height: 36px;
+  gap: 4px;
+}
+.reviewFilters .pill svg {
+  width: 15px;
+  height: 15px;
+}
+.reviews input[type="search"] {
+  width: 100%;
+  margin-bottom: 12px;
+}
+.reviewCredit {
+  font-size: 14px;
+  font-weight: 600;
+}
+.externalReview .reviewBy img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+.reviewBy span {
+  margin-left: auto;
+  flex: none;
+}
+.externalReview p {
+  font-size: 15px;
+  line-height: 1.45;
+}
+@media (prefers-reduced-motion: reduce) {
+  .visitFold,
+  .visitForm {
+    transition: none;
+  }
+}
+.ratingSources {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.ratingSources > * {
+  min-width: 0;
+  padding: 10px 12px;
+}
+.ratingSources a {
+  display: block;
+  color: inherit;
+}
+.ratingSources b {
+  justify-content: space-between;
+}
+.reviewFilters {
+  gap: 6px;
+}
+.reviewFilters .pill {
+  height: 35px;
+  padding: 0 9px;
+}
+.reviewFilters .pill:last-child {
+  order: -1;
+}
+.reviewFilters .pill:first-child {
+  order: -2;
+}
+.visitFold:not(.open) {
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    visibility 0s 0.42s,
+    grid-template-rows 0.42s var(--ease),
+    opacity 0.32s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .visitFold:not(.open) {
+    transition: none;
+  }
+}

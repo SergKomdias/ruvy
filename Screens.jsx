@@ -1,3 +1,7 @@
+import { AuthorTrust } from "./Trust";
+import { AvatarPicker } from "./AvatarPicker";
+import { Identity } from "./Rewards";
+import { UsersThree, Trophy, Palette } from "@phosphor-icons/react";
 import { tr } from "./locale";
 import React, { useEffect, useRef, useState } from "react";
 import {
@@ -38,7 +42,7 @@ function Preferences({ profile, update, step }) {
             />
           </label>
           <h3>{tr("Возраст")}</h3>
-          <div className="wrap">
+          <div className="wrap ageRow">
             {ages.map((age) => (
               <button
                 key={age}
@@ -56,7 +60,9 @@ function Preferences({ profile, update, step }) {
         <>
           {!step && <h3>{tr("Ваши интересы")}</h3>}
           <div className="wrap">
-            {interests.slice(1).map(([label, I, c], i) => {
+            {interests.slice(1).map((item, i) => {
+              if (!item) return null;
+              const [label, I, c] = item;
               const n = i + 1,
                 chosen = profile.likes.includes(n);
               return (
@@ -136,24 +142,40 @@ export function Welcome({ profile, done }) {
     </section>
   );
 }
-export function Profile({ profile, update, saved, open, go }) {
+export function Profile({ x, profile, update, saved, open, go }) {
   return (
     <div className="profileBody">
-      <div className="profileHero">
-        <div className="avatar">
-          {profile.name.trim().slice(0, 1).toUpperCase() || (
-            <User weight="fill" />
-          )}
-        </div>
-        <div>
-          <span>{tr("Профиль")}</span>
-          <h1>{profile.name || tr("Гость")}</h1>
-        </div>
-      </div>
+      <Identity
+        name={profile.name}
+        look={x.rewards.look}
+        subtitle={
+          x.social.data.username && (
+            <span className="userTag">@{x.social.data.username}</span>
+          )
+        }
+      />
+      <AvatarPicker
+        avatar={x.rewards.look.avatar}
+        save={(avatar) => x.rewards.wear({ ...x.rewards.look, avatar })}
+      />
+      {x.feed.trust && <AuthorTrust rep={x.feed.trust} />}
       <div className="settings">
-        <button className="row" onClick={() => go("Мой дневник")}>
-          <Compass />
-          {tr("Мой дневник")}
+        <button className="row" onClick={() => open("Оформление")}>
+          <Palette />
+          {tr("Оформление")}
+          <CaretRight />
+        </button>
+        <button className="row" onClick={() => open("Друзья")}>
+          <UsersThree />
+          {tr("Друзья")}
+          {x.social.data.friends.some((f) => f.status === "received") && (
+            <span className="requestDot" />
+          )}
+          <CaretRight />
+        </button>
+        <button className="row" onClick={() => go("Достижения")}>
+          <Trophy />
+          {tr("Достижения")}
           <CaretRight />
         </button>
         <button className="row" onClick={() => go("Сообщество")}>
@@ -192,7 +214,7 @@ export function Popular({ card, items, go }) {
     <div className="popularBody">
       <h1>{tr("Популярное")}</h1>
       <div className="wrap popularLinks">
-        {["Афиша", "Вместе", "План на день", "Свайпы"].map((t) => (
+        {["Сегодня", "Вместе", "План на день", "Свайпы"].map((t) => (
           <button key={t} className="pill" onClick={() => go(t)}>
             {tr(t)}
           </button>

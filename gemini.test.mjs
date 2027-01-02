@@ -72,3 +72,34 @@ test("Обрабатывает лимит запросов", async () => {
   assert.equal(result.status, 502);
   assert.match(result.body.error, /Лимит/);
 });
+test("Speech transcription submits WAV only to the configured model and returns plain text", async () => {
+  const req = Readable.from([JSON.stringify({ audio: "UklGRgAAAABXQVZF" })]);
+  Object.assign(req, {
+    method: "POST",
+    url: "/transcribe",
+    headers: { "content-type": "application/json" },
+  });
+  let status, reply;
+  await chatHandler(
+    "test",
+    async (url, options) => {
+      const data = JSON.parse(options.body);
+      assert.equal(data.contents[0].parts[1].inlineData.mimeType, "audio/wav");
+      return Response.json({
+        candidates: [
+          { content: { parts: [{ text: "Зустрінемось о п’ятій." }] } },
+        ],
+      });
+    },
+    () => ({ GEMINI_API_KEY: "test" }),
+  )(req, {
+    writeHead(n) {
+      status = n;
+    },
+    end(data) {
+      reply = JSON.parse(data).reply;
+    },
+  });
+  assert.equal(status, 200);
+  assert.equal(reply, "Зустрінемось о п’ятій.");
+});

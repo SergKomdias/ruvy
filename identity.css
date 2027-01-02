@@ -1,0 +1,631 @@
+.jellyNav {
+  position: relative;
+  isolation: isolate;
+  --pad: 7px;
+  background: #eceef1;
+}
+.dark .jellyNav {
+  background: #1b1c20;
+}
+.jellyNav button {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  flex: 1 1 0;
+  transition:
+    color 0.35s,
+    transform 0.25s;
+}
+.jellyNav button[aria-current] {
+  color: #17181c;
+}
+.jellyNav button[aria-current] svg {
+  color: #bd8b00;
+}
+.jellyNav .tabTrack {
+  position: absolute;
+  left: var(--pad);
+  top: var(--pad);
+  height: calc(100% - 2 * var(--pad));
+  width: calc((100% - 2 * var(--pad)) / 4);
+  transform: translateX(calc(var(--tab) * 100%));
+  transition: transform 0.54s cubic-bezier(0.23, 1.32, 0.4, 1);
+  pointer-events: none;
+}
+.tabTrack > div {
+  height: 100%;
+  background: white;
+  border-radius: 99px;
+  box-shadow: 0 3px 12px #10182818;
+  animation: jellyTab 0.58s both;
+}
+@keyframes jellyTab {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scaleX(1.18);
+  }
+  58% {
+    transform: scaleX(0.93);
+  }
+  76% {
+    transform: scaleX(1.035);
+  }
+}
+@media (max-height: 510px) {
+  .jellyNav {
+    --pad: 4px;
+  }
+}
+.venuePeek {
+  animation: peekIn 0.31s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+.venuePeek.peekLeaving {
+  animation: peekOut 0.23s ease-in both;
+  pointer-events: none;
+}
+@keyframes peekOut {
+  from {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate(0, 12px) scale(0.97);
+  }
+}
+.unlockHint {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  background: var(--soft);
+  color: var(--ink);
+  border-radius: 18px;
+  min-height: 52px;
+  margin: 0;
+}
+.wardrobe .profileHero {
+  min-height: 112px;
+}
+.wardrobe .primary {
+  margin: 0;
+}
+.wardrobe .nameLine,
+.profileHero .nameLine {
+  min-height: 2.6rem;
+}
+.wardrobe .stylesGrid button {
+  overflow-wrap: anywhere;
+}
+.friendPane {
+  grid-template-columns: minmax(0, 1fr);
+}
+html,
+body {
+  overscroll-behavior: none;
+  overflow: clip;
+}
+@keyframes peekIn {
+  from {
+    opacity: 0;
+    transform: translate(0, 13px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+.deck:has(.deckDetails) {
+  touch-action: pan-y;
+}
+.deckDetails {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  background: var(--soft);
+  color: var(--ink);
+  padding: 19px;
+  animation: swap 0.25s both;
+  overscroll-behavior: contain;
+  user-select: text;
+}
+.deckDetails b {
+  font-size: 1.2em;
+}
+.deck .deckDetails small {
+  display: block;
+  color: var(--muted);
+  margin: 8px 0;
+}
+.deck .deckDetails .pill {
+  margin-top: 12px;
+}
+.profileHero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.profileHero .nameBox {
+  flex: 1;
+  min-width: 0;
+}
+.nameLine {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.nameLine h1.decor {
+  font-size: clamp(24px, 6.8vw, 34px);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  margin: 0;
+  line-height: 1.15;
+  position: relative;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.profileHero .avatar {
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  box-shadow: 0 3px 10px #15162321;
+}
+.wardrobe,
+.friendPane {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  padding: 8px 0;
+}
+.wardrobe .profileHero,
+.profileHero.miniHero {
+  padding: 22px 17px;
+  gap: 15px;
+  border-radius: 21px;
+}
+.wardrobe .avatar,
+.profileHero.miniHero .avatar {
+  width: 52px;
+  height: 52px;
+  font-size: 22px;
+}
+.stylesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.stylesGrid button {
+  font-size: 14px;
+  padding: 12px 8px;
+  border-radius: 17px;
+  min-height: 48px;
+  background: var(--soft);
+}
+.stylesGrid button[aria-pressed="true"] {
+  background: var(--gold);
+  color: #111;
+}
+.stylesGrid svg {
+  width: 18px;
+  height: 18px;
+}
+.awardLine,
+.friendCode {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.awardLine {
+  background: var(--soft);
+  padding: 14px;
+  border-radius: 19px;
+}
+.awardLine div {
+  flex: 1;
+  min-width: 0;
+}
+.awardLine small,
+.friendPane small {
+  display: block;
+  margin: 4px 0;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.awardLine progress {
+  display: block;
+  width: 100%;
+  height: 7px;
+  accent-color: #e9b000;
+  margin-top: 9px;
+}
+.friendCode input,
+.friendPane input {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  background: var(--soft);
+  border-radius: 16px;
+  padding: 0 13px;
+}
+.friendItem {
+  display: grid;
+  gap: 10px;
+  padding: 12px 0;
+}
+.friendItem .pill,
+.wardrobe .pill {
+  font-size: 14px;
+  padding: 0 13px;
+}
+.friendPane p {
+  margin: 0;
+}
+.removeFriend {
+  justify-self: start;
+  color: var(--muted);
+  padding: 8px 4px;
+  font-size: 14px;
+}
+.requestDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffb900;
+}
+.friendPin {
+  background: #493be3;
+  color: white;
+  font-weight: 750;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 17px;
+  box-shadow: 0 4px 12px #15125033;
+  max-width: 165px;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+.friendPin:after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: calc(50% - 5px);
+  width: 10px;
+  height: 10px;
+  transform: rotate(45deg);
+  background: #493be3;
+}
+@media (prefers-reduced-motion: reduce) {
+  .jellyNav .tabTrack,
+  .tabTrack > div,
+  .venuePeek,
+  .deckDetails {
+    animation: none !important;
+    transition: none !important;
+  }
+  .venuePeek.peekLeaving {
+    opacity: 0;
+  }
+}
+main .ageRow {
+  gap: 7px;
+}
+main .ageRow .pill {
+  height: 33px;
+  min-height: 0;
+  padding: 0 15px;
+  font-size: 14px;
+}
+.jellyNav button:active {
+  transform: scaleX(0.97);
+}
+@media (max-width: 500px) {
+  .jellyNav button {
+    font-size: clamp(10px, 2.9vw, 13px);
+    letter-spacing: -0.04em;
+  }
+  .jellyNav button svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+@media (max-height: 510px) {
+  .jellyNav button {
+    flex-direction: column;
+    gap: 1px;
+    font-size: 10px;
+  }
+  .jellyNav button svg {
+    height: 19px;
+  }
+}
+.profileHero.skin1,
+.profileHero.skin2,
+.profileHero.skin3,
+.profileHero.skin4 {
+  background-image:
+    linear-gradient(90deg, #04091455, transparent), url(/landscapes.png);
+  background-size:
+    100% 100%,
+    100% 404%;
+  background-position:
+    center,
+    center var(--land);
+  color: white;
+  text-shadow: 0 1px 5px #000;
+}
+.skin1 {
+  --land: 0.2%;
+}
+.skin2 {
+  --land: 33.35%;
+}
+.skin3 {
+  --land: 66.6%;
+}
+.skin4 {
+  --land: 99.9%;
+}
+.gem,
+.profileHero .avatar:not(.rim0)::after {
+  background-image: url(/jewels.png);
+  background-size: 400% 200%;
+  background-position: var(--col) 99.8%;
+  display: inline-block;
+  filter: drop-shadow(0 2px 2px #0005);
+  pointer-events: none;
+}
+.avatar.rim1 {
+  --rim-x: -1.01%;
+  --rim-y: 5.88%;
+}
+.avatar.rim2 {
+  --rim-x: -0.49%;
+  --rim-y: 5.5%;
+}
+.avatar.rim3 {
+  --rim-x: 0.28%;
+  --rim-y: 3.95%;
+}
+.avatar.rim4 {
+  --rim-x: 1.1%;
+  --rim-y: 5.64%;
+}
+.avatar .initial {
+  text-box: trim-both cap alphabetic;
+  line-height: 1;
+}
+.gem1,
+.rim1 {
+  --col: 0%;
+}
+.gem2,
+.rim2 {
+  --col: 33.333%;
+}
+.gem3,
+.rim3 {
+  --col: 66.666%;
+}
+.gem4,
+.rim4 {
+  --col: 100%;
+}
+.profileHero .avatar:not(.rim0)::after {
+  content: "";
+  position: absolute;
+  inset: -15%;
+  /* Align each sprite's inner opening, excluding the pendant below it. */
+  transform: translate(var(--rim-x), var(--rim-y));
+  background-position: var(--col) 0%;
+  clip-path: inset(0 1% 1% 1%);
+}
+.miniHero .nameLine h1.decor canvas {
+  max-height: 1.8em;
+}
+.gem {
+  height: 1.15em;
+  width: 1.15em;
+  flex: none;
+}
+.nameLine .gem {
+  font-size: 31px;
+}
+.miniHero .nameLine .gem {
+  font-size: 20px;
+}
+.nameLine h1.decor canvas {
+  display: block;
+  height: auto;
+  width: auto;
+  max-width: 100%;
+  max-height: 2.15em;
+  object-fit: contain;
+  object-position: left;
+}
+.nameLine h1.decor {
+  text-shadow: none;
+}
+.avatarPhoto {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.avatar:not(.rim0) .avatarPhoto {
+  transform: scale(0.9);
+}
+.avatar.rim2 .avatarPhoto {
+  transform: scale(0.8);
+}
+.avatarPicker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+.avatarPicker input[hidden] {
+  display: none;
+}
+.nameLine h1.decor:not(.nick0) {
+  width: max-content;
+}
+.wardrobe .stylesGrid button {
+  display: flex;
+  justify-content: flex-start;
+  gap: 7px;
+  text-align: left;
+}
+.wardrobe .stylesGrid button svg:last-child {
+  margin-left: auto;
+  flex: none;
+}
+.wardrobe .stylesGrid .gem {
+  font-size: 22px;
+}
+.wardrobe .profileHero {
+  padding: 24px 18px;
+  min-height: 125px;
+}
+.wardrobe + details summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 16px 0;
+}
+.demoTag {
+  display: inline-flex;
+  font:
+    600 10px/1.4 Inter,
+    sans-serif;
+  background: var(--gold);
+  color: #171717;
+  border-radius: 7px;
+  padding: 2px 6px;
+  vertical-align: middle;
+}
+.chatName {
+  position: relative;
+}
+.chatName .demoTag {
+  position: absolute;
+  bottom: 1px;
+  right: 5px;
+}
+.wardrobe .stylesGrid .gem.ringSample {
+  background-position: var(--col) 0;
+}
+.wallSample {
+  width: 28px;
+  height: 23px;
+  border-radius: 6px;
+  background: url(/landscapes.png) center var(--land) / auto 405%;
+  flex: none;
+}
+.awardLine .awardArt {
+  position: relative;
+  flex: 0 0 40px;
+  font-size: 34px;
+}
+.awardArt svg {
+  position: absolute;
+  right: -3px;
+  bottom: 2px;
+  color: #171717;
+  background: var(--gold);
+  padding: 3px;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+}
+@font-face {
+  font-family: Forma;
+  src: url("/fonts/forma.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+.groupNameBox .nameLine h1.decor {
+  max-width: 100%;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.personBody > .profileHero .groupNameBox {
+  width: 100%;
+}
+.titleViewport,
+.chatHeader .decor .titleViewport {
+  display: block;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+}
+.titleViewport .titleTrack,
+.chatHeader .decor .titleTrack {
+  display: flex;
+  width: max-content;
+  max-width: none;
+  align-items: center;
+  white-space: nowrap;
+  overflow: visible;
+  gap: 0.08em;
+}
+.titleTrack > * {
+  flex: none;
+}
+.nameLine h1.decor .titleTrack canvas {
+  max-width: none;
+  height: 1.8em;
+  width: auto;
+}
+.threadRow strong:has(.titleViewport) {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .titleViewport,
+  .chatHeader .decor .titleViewport {
+    overflow-x: auto;
+  }
+}
+.profileHero .userTag,
+.friendPane .profileHero .userTag {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 4px 0 0;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+.handleEdit .friendCode input {
+  flex: 1;
+}
+.handleEdit .pill {
+  flex: none;
+  font-size: 14px;
+}
+.friendPane .handleEdit small {
+  font-size: 12px;
+  line-height: 1.4;
+}
+.friendPane .handleEdit .redText {
+  color: #df5046;
+}
+/* The member list drops the cover, so its lettering needs a darker face. */
+main:not(.dark) :is(.memberOpen, .receiptUser) .decor:is(.nick1, .nick2) canvas,
+.profileHero.skin0 .decor:is(.nick1, .nick2) canvas {
+  filter: brightness(0.48) saturate(1.25);
+}
+main.dark
+  :is(.memberOpen, .receiptUser)
+  .profileHero.skin0
+  .decor:is(.nick1, .nick2)
+  canvas {
+  filter: none;
+}

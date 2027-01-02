@@ -1,7 +1,8 @@
 import { tr, language } from "./locale";
 import descriptions from "./descriptions.json";
-import { classify } from "./preferences";
+import { classify, discoveryTopics } from "./preferences";
 import { cats, places, distance } from "./places";
+import hidden from "./hidden.json";
 import guides from "./guides.json";
 import osm from "./osm.json";
 import shapes from "./buildings.json";
@@ -20,7 +21,6 @@ import {
   Tree,
   PersonSimpleSwim,
   BowlFood,
-  MapPin,
   GameController,
 } from "@phosphor-icons/react";
 export const interests = [
@@ -38,7 +38,7 @@ export const interests = [
   ["Парки", Tree, "#22944b"],
   ["Плавание", PersonSimpleSwim, "#1b8ed1"],
   ["Кухни мира", BowlFood, "#f07920"],
-  ["Скрытые места", MapPin, "#d86212"],
+  null, // Retired id 23. Games keep id 24.
   ["Игры", GameController, "#4861df"],
 ];
 const types = {
@@ -104,7 +104,7 @@ const patterns = [
   /парк|сквер/,
   /бассейн|басейн|плаван|аквапарк/,
   /кухн|ресторан|пицц|піца|кафе|суши/,
-  /двор|заброш|покинут|театр зел|зелений театр|руин|круками|мозаїк|прихован|флігел|версаль/,
+  null, // Retired id 23.
   /игров|игр|квест|боулинг|ігор/,
 ];
 const dishes = {
@@ -131,10 +131,23 @@ const dishes = {
 };
 const guideIds = new Set(guides.map((p) => p.id));
 export function hydrate(v) {
+  if (["k0", "k1", "k2", "k3"].includes(v.id))
+    v = { ...v, hiddenGroup: "yard" };
+  const topics = discoveryTopics(v);
+  if (topics) v = { ...v, ...topics };
   const c = v.category || types[v.type]?.[0] || v.categories?.[0] || 9;
-  const guide = guideIds.has(v.id),
+  const guide = !!v.hiddenGroup || guideIds.has(v.id),
     own = typeof v.id === "number";
-  const kind = v.kind || types[v.type]?.[1] || cats[c][0];
+  const kind =
+    {
+      mini: "Миниатюры",
+      mosaic: "Мозаики",
+      detail: "Детали города",
+      yard: "Дворики",
+    }[v.hiddenGroup] ||
+    v.kind ||
+    types[v.type]?.[1] ||
+    cats[c][0];
   const outdoor = [2, 7, 8, 9].includes(c) || v.type === "playground";
   const free =
     outdoor && !["v105", "v222", "v296", "v36", "v231", "v251"].includes(v.id);
@@ -166,12 +179,23 @@ export function hydrate(v) {
           ? ["дети"]
           : []),
       ];
-  const categories = v.categories || [
-    c,
-    ...(c === 6 ? [1] : []),
-    ...(outdoor ? [9] : []),
-    ...(v.id.startsWith("k") ? [7, 8] : []),
-  ];
+  const categories = (
+    v.categories || [
+      c,
+      ...(c === 6 ? [1] : []),
+      ...(outdoor ? [9] : []),
+      ...(v.id.startsWith("k") ? [7, 8] : []),
+    ]
+  ).filter(
+    (i) =>
+      i !== 9 ||
+      !(
+        c === 6 ||
+        v.type === "cafe" ||
+        v.type === "coffee_shop" ||
+        v.categories?.includes(6)
+      ),
+  );
   const text = [
     v.name,
     kind,
@@ -184,7 +208,12 @@ export function hydrate(v) {
   ]
     .join(" ")
     .toLowerCase();
-  const interests = patterns.flatMap((r, i) => (r.test(text) ? [i + 10] : []));
+  const interests =
+    topics?.interests ??
+    patterns.flatMap((r, i) => (r?.test(text) ? [i + 10] : []));
+  if (topics?.categories.includes(3)) tags.push("искусство");
+  if (topics?.interests.includes(17) && !tags.includes("история"))
+    tags.push("история");
   if (interests.includes(11)) tags.push("шоу");
   const address =
     v.address ||
@@ -202,6 +231,7 @@ export function hydrate(v) {
     if (lastLanguage === language) return localized;
     lastLanguage = language;
     localized =
+      v.notes?.[language] ||
       descriptions[v.id]?.[language] ||
       v.description ||
       [
@@ -278,7 +308,7 @@ export function hydrate(v) {
       (guide || own ? 2 : 0),
   };
 }
-const curated = [...places, ...guides].map(hydrate);
+const curated = [...places, ...guides, ...hidden].map(hydrate);
 const clean = (s) => s.toLowerCase().replace(/[^а-яёіїєa-z0-9]/g, "");
 const raw = osm
   .filter(
@@ -286,10 +316,13 @@ const raw = osm
       types[p.type] &&
       !curated.some(
         (v) =>
-          distance(p.xy, v.xy) < 0.065 &&
-          (clean(p.name) === clean(v.name) ||
-            clean(p.uk || "") === clean(v.name) ||
-            (distance(p.xy, v.xy) < 0.022 && v.category === types[p.type][0])),
+          v.id === p.id ||
+          ((!v.hiddenGroup || v.hiddenGroup === "yard") &&
+            distance(p.xy, v.xy) < 0.065 &&
+            (clean(p.name) === clean(v.name) ||
+              clean(p.uk || "") === clean(v.name) ||
+              (distance(p.xy, v.xy) < 0.022 &&
+                v.category === types[p.type][0]))),
       ),
   )
   .map(hydrate);
@@ -346,10 +379,5 @@ export const formatPrice = (v, n = 1) =>
       ? "Бесплатно"
       : "Осмотр с улицы";
 export function picture(p) {
-  return (
-    p.photo ||
-    "/guide/v" +
-      [285, 126, 54, 193, 52, 260, 49, 285, 0, 331][p.category] +
-      ".webp"
-  );
+  return p.photo || "/illustrations/" + (Number(p.category) || 9) + ".svg";
 }

@@ -13,7 +13,14 @@ export const languages = {
   en: "English",
 };
 export function systemLanguage() {
-  return resolveLanguage([navigator.language, ...(navigator.languages || [])]);
+  const browser = globalThis.navigator;
+  return resolveLanguage(
+    [
+      ...(browser?.languages || []),
+      browser?.language,
+      Intl.DateTimeFormat().resolvedOptions().locale,
+    ].filter(Boolean),
+  );
 }
 const valid = (key) => (Object.hasOwn(languages, key) ? key : "auto");
 export let preference = valid(
@@ -36,7 +43,7 @@ export function selectLanguage(key) {
 function applyLanguage() {
   language = preference === "auto" ? systemLanguage() : preference;
   document.documentElement.lang = language;
-  document.title = "ruvi. " + tr("Куда пойти в Киеве?");
+  document.title = "ruvy. " + tr("Куда пойти в Киеве?");
   for (const listener of listeners) listener();
 }
 export function tr(value) {

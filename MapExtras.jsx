@@ -141,10 +141,23 @@ export function Layers({ map, x, route, dark }) {
   return null;
 }
 export function Preview({ x }) {
-  const p = x.preview;
+  const [last, keep] = React.useState(null);
+  const p = x.preview || last;
+  useEffect(() => {
+    if (x.preview) {
+      keep(x.preview);
+      return;
+    }
+    const timer = setTimeout(() => keep(null), 240);
+    return () => clearTimeout(timer);
+  }, [x.preview]);
   if (!p) return null;
   return (
-    <div className="venuePeek">
+    <div
+      key={p.id}
+      className={"venuePeek" + (x.preview ? "" : " peekLeaving")}
+      inert={!x.preview}
+    >
       <button
         onClick={() => {
           x.peek(null);
@@ -156,7 +169,7 @@ export function Preview({ x }) {
           <b>{p.name}</b>
           <small>
             {tr(formatPrice(p))} · {p.time} {tr("мин")}
-            {!p.photo ? " · " + tr("фото категории") : ""}
+            {!p.photo ? " · " + tr("иллюстрация") : ""}
           </small>
         </span>
       </button>

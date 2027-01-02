@@ -17,7 +17,7 @@ app.use(
   },
   chatHandler("production"),
 );
-app.use("/api/ruvi", communityHandler(process.env.RUVI_DB));
+app.use("/api/ruvy", communityHandler(process.env.ruvy_DB));
 app.use(
   express.static("dist", {
     dotfiles: "deny",
@@ -28,7 +28,7 @@ app.use(
   }),
 );
 app.listen(port, lan ? "0.0.0.0" : "127.0.0.1", () => {
-  console.log("ruvi. http://127.0.0.1:" + port);
+  console.log("ruvy. http://127.0.0.1:" + port);
   if (lan)
     for (const net of Object.values(networkInterfaces()).flat())
       if (net.family === "IPv4" && !net.internal)

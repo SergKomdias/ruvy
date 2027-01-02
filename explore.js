@@ -52,8 +52,6 @@ export function isOpen(hours, arrival, stay = 0, now = new Date()) {
   return found ? false : null;
 }
 export const walk = (a, b) => Math.ceil(distance(a, b) * 16);
-export const secret = (p) =>
-  p.interests.includes(23) || String(p.id).startsWith("k");
 export const moods = [
   "Любое настроение",
   "Хочу тишины",
@@ -66,13 +64,14 @@ export function suits(p, m) {
   if (!m) return true;
   if (m === 1) return p.tags.includes("тихо") || p.interests.includes(12);
   if (m === 2) return p.tags.includes("пара") || [3, 6, 7].includes(p.category);
-  if (m === 3) return secret(p) || [4, 5].includes(p.category);
+  if (m === 3)
+    return [4, 5].includes(p.category) || p.branches?.[7] === "Дворики";
   if (m === 4)
     return (
       p.interests.some((i) => [13, 24, 16].includes(i)) ||
       p.type === "sports_centre"
     );
-  return [4, 5, 7].includes(p.category) || secret(p);
+  return [4, 5, 7].includes(p.category);
 }
 export function dayPlan(
   options,

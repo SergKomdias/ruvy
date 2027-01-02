@@ -1,3 +1,5 @@
+import { Photos, Reviews } from "./Reviews";
+import { Trust } from "./Trust";
 import React, { useEffect, useState, useRef } from "react";
 import {
   Heart,
@@ -30,7 +32,7 @@ function LinkBox({ url }) {
         onClick={async () => {
           try {
             if (navigator.share) {
-              await navigator.share({ title: "ruvi.", url });
+              await navigator.share({ title: "ruvy.", url });
               return;
             }
             await navigator.clipboard.writeText(url);
@@ -56,20 +58,20 @@ function LinkBox({ url }) {
 function paths(x, ids) {
   return ids.map((id) => x.byId.get(String(id))).filter(Boolean);
 }
-function Actions({ items, x, car = false, back = false }) {
+function Actions({ items, x, source, car = false, back = false }) {
   const places = items.filter((p) => !p.restricted).slice(0, 6);
   if (!places.length) return null;
   return (
     <div className="wrap">
       <button
         className="pill yellow"
-        onClick={() => x.openRoute(places, back, car)}
+        onClick={() => x.openRoute(places, back, car, source)}
       >
         {tr("Маршрут")} · {places.length}
       </button>
       <button
         className="pill"
-        onClick={() => x.shareTrip({ items: places, car, back })}
+        onClick={() => x.shareTrip({ items: places, car, back, source })}
       >
         <ShareNetwork />
         {tr("Поделиться")}
@@ -82,8 +84,10 @@ export function ShareRoute({ x, receive, code }) {
   useEffect(() => {
     let active = true;
     const task = receive
-      ? call("shared", { key: code })
+      ? call("shared", { key: code, details: true })
       : call("share", {
+          name: x.nickname || x.profile.name,
+          source: x.share.source?.id,
           places: x.share.items.map((p) => p.id),
           car: x.share.car,
           back: x.share.back,
@@ -104,8 +108,13 @@ export function ShareRoute({ x, receive, code }) {
         )}
       </p>
       {!receive && <LinkBox url={featureLink("trip", result.key)} />}
+      {receive && <Trust x={x} post={result} />}
+      {result.tour && <h3>{result.tour.title}</h3>}
       {items.map((p) => (
-        <PlaceRow key={p.id} x={x} p={p} />
+        <div key={p.id}>
+          <PlaceRow x={x} p={p} />
+          {result.tour?.notes[result.places.indexOf(String(p.id))]}
+        </div>
       ))}
       {receive && items.length !== result.places.length ? (
         <p>{tr("Часть мест больше недоступна")}</p>
@@ -117,6 +126,7 @@ export function ShareRoute({ x, receive, code }) {
               items,
               receive ? result.back : x.share.back,
               receive ? result.car : x.share.car,
+              receive ? result : x.share.source,
             )
           }
         >
@@ -128,7 +138,8 @@ export function ShareRoute({ x, receive, code }) {
 }
 function Deck({ p, onVote, x, disabled }) {
   const start = useRef(),
-    [dx, D] = useState(0);
+    [dx, D] = useState(0),
+    [details, show] = useState(false);
   return (
     <>
       <div
@@ -137,6 +148,7 @@ function Deck({ p, onVote, x, disabled }) {
           transform: "translateX(" + dx + "px) rotate(" + dx / 25 + "deg)",
         }}
         onPointerDown={(e) => {
+          if (details) return;
           start.current = e.clientX;
           e.currentTarget.setPointerCapture(e.pointerId);
         }}
@@ -144,6 +156,7 @@ function Deck({ p, onVote, x, disabled }) {
           if (start.current !== undefined) D(e.clientX - start.current);
         }}
         onPointerUp={(e) => {
+          if (details || start.current === undefined) return;
           const delta = e.clientX - start.current;
           start.current = undefined;
           D(0);
@@ -158,10 +171,21 @@ function Deck({ p, onVote, x, disabled }) {
         <div>
           <small>
             {tr(p.kind)} · {tr(formatPrice(p))}
-            {!p.photo ? " · " + tr("фото категории") : ""}
+            {!p.photo ? " · " + tr("иллюстрация") : ""}
           </small>
           <h2>{p.name}</h2>
         </div>
+        {details && (
+          <section className="deckDetails">
+            <b>{p.name}</b>
+            <p>{p.description}</p>
+            <small>{p.address}</small>
+            <small>{tr(p.hours)}</small>
+            <button className="pill yellow" onClick={() => x.card(p)}>
+              {tr("Открыть карточку")}
+            </button>
+          </section>
+        )}
       </div>
       <div className="deckActions">
         <button
@@ -172,8 +196,12 @@ function Deck({ p, onVote, x, disabled }) {
         >
           <X />
         </button>
-        <button className="pill" onClick={() => x.card(p)}>
-          {tr("Подробнее")}
+        <button
+          className="pill"
+          aria-expanded={details}
+          onClick={() => show(!details)}
+        >
+          {tr(details ? "Назад" : "Подробнее")}
         </button>
         <button
           disabled={disabled}
@@ -380,6 +408,8 @@ function Composer({ x, place, review, post, done }) {
     [rating, R] = useState(0),
     [error, E] = useState(""),
     [busy, B] = useState(false),
+    [tour, Tour] = useState(false),
+    [notes, Notes] = useState({}),
     [cat, C] = useState(1),
     [title, N] = useState(""),
     [address, A] = useState(""),
@@ -412,6 +442,10 @@ function Composer({ x, place, review, post, done }) {
         rating,
         place: review?.id,
         places: ids,
+        tour:
+          collection && tour
+            ? { title, notes: ids.map((k) => notes[k]) }
+            : undefined,
         post: post?.id,
       });
       x.update(data);
@@ -472,13 +506,39 @@ function Composer({ x, place, review, post, done }) {
           </div>
         </>
       )}
+      {collection && (
+        <>
+          <button
+            type="button"
+            aria-pressed={tour}
+            className={"pill " + (tour ? "yellow" : "")}
+            onClick={() => {
+              Tour(!tour);
+              S(ids.slice(0, 6));
+            }}
+          >
+            {tr(tour ? "Авторская экскурсия" : "Создать экскурсию")}
+          </button>
+          {tour && (
+            <input
+              required
+              placeholder={tr("Название экскурсии")}
+              maxLength={90}
+              value={title}
+              onChange={(e) => N(e.target.value)}
+            />
+          )}
+        </>
+      )}
       {review && <Stars rating={rating} change={R} />}
       <textarea
         placeholder={tr(
           post
             ? "Комментарий"
             : collection
-              ? "О чём подборка?"
+              ? tour
+                ? "Описание экскурсии"
+                : "О чём подборка?"
               : review
                 ? "Впечатления"
                 : "Описание",
@@ -502,8 +562,42 @@ function Composer({ x, place, review, post, done }) {
             onChange={(e) => Q(e.target.value)}
           />
           <small>
-            {tr("Выбрано")} · {ids.length}/16
+            {tr("Выбрано")} · {ids.length}/{tour ? 6 : 16}
           </small>
+          {tour && (
+            <>
+              <small>
+                {tr("Выберите от 2 до 6 остановок в порядке посещения")}
+              </small>
+              {ids.map((key, i) => (
+                <div key={key}>
+                  <b>
+                    {i + 1}. {x.byId.get(String(key))?.name}
+                  </b>
+                  {i > 0 && (
+                    <button
+                      type="button"
+                      className="pill"
+                      onClick={() => {
+                        const next = ids.slice();
+                        [next[i - 1], next[i]] = [key, next[i - 1]];
+                        S(next);
+                      }}
+                    >
+                      {tr("Выше")}
+                    </button>
+                  )}
+                  <textarea
+                    placeholder={tr("Что увидеть и как пройти дальше")}
+                    required
+                    maxLength={500}
+                    value={notes[key] || ""}
+                    onChange={(e) => Notes({ ...notes, [key]: e.target.value })}
+                  />
+                </div>
+              ))}
+            </>
+          )}
           <div className="collectionChoices">
             {pool.map((p) => (
               <button
@@ -514,7 +608,7 @@ function Composer({ x, place, review, post, done }) {
                   S(
                     ids.includes(p.id)
                       ? ids.filter((id) => id !== p.id)
-                      : [...ids, p.id].slice(0, 16),
+                      : [...ids, p.id].slice(0, tour ? 6 : 16),
                   )
                 }
               >
@@ -531,7 +625,7 @@ function Composer({ x, place, review, post, done }) {
           busy ||
           !x.nickname.trim() ||
           (review && !rating) ||
-          (collection && !ids.length)
+          (collection && ids.length < (tour ? 2 : 1))
         }
       >
         {tr("Опубликовать")}
@@ -571,17 +665,33 @@ function Post({ x, p }) {
           </button>
         )}
       </div>
+      {p.tour && <h3>{p.tour.title}</h3>}
+      {(p.kind === "place" || p.type === "collection") && (
+        <Trust post={p} x={x} place={p.kind === "place"} />
+      )}
       {p.rating && (
         <b>
           <Star weight="fill" /> {p.rating}/5
         </b>
       )}
-      {p.photo && <img src={p.photo} alt="" />}
+      {p.type === "review" ? (
+        <Photos photos={p.photos || (p.photo ? [p.photo] : [])} />
+      ) : (
+        p.photo && <img src={p.photo} alt="" />
+      )}
       <div>{p.text}</div>
       {items.map((place) => (
-        <PlaceRow p={place} key={place.id} x={x} />
+        <div key={place.id}>
+          <PlaceRow p={place} x={x} />
+          {p.tour?.notes[p.places.indexOf(String(place.id))]}
+        </div>
       ))}
-      {p.type === "collection" && <Actions items={items} x={x} />}
+      {p.type === "collection" &&
+        (items.length === p.places.length ? (
+          <Actions items={items} x={x} source={p} />
+        ) : (
+          <small>{tr("Часть мест больше недоступна")}</small>
+        ))}
       {p.kind === "post" && (
         <button className="row" onClick={() => toggle(!expanded)}>
           <ChatCircle />
@@ -618,19 +728,7 @@ function Post({ x, p }) {
   );
 }
 export function Discussion({ x }) {
-  const p = x.target;
-  if (!p) return null;
-  return (
-    <>
-      <h3>{p.name}</h3>
-      <Composer x={x} review={p} />
-      {x.feed.posts
-        .filter((item) => item.place === String(p.id))
-        .map((item) => (
-          <Post x={x} key={item.id} p={item} />
-        ))}
-    </>
-  );
+  return x.target ? <Reviews x={x} p={x.target} Post={Post} /> : null;
 }
 export function People({ x }) {
   const [filter, F] = useState(0);
@@ -646,7 +744,9 @@ export function People({ x }) {
           ? x.feed.following.includes(p.owner)
           : filter === 2
             ? p.type === "collection"
-            : p.owner === x.feed.me),
+            : filter === 4
+              ? !!p.tour
+              : p.owner === x.feed.me),
     );
   return (
     <>
@@ -661,7 +761,7 @@ export function People({ x }) {
         </button>
       </div>
       <Chips
-        values={["Лента", "Подписки", "Подборки", "Мои"]}
+        values={["Лента", "Подписки", "Подборки", "Мои", "Экскурсии"]}
         value={filter}
         onChange={F}
       />

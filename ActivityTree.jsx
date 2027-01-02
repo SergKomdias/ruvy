@@ -29,7 +29,7 @@ export function ActivityTree({ order, items, cat, choose }) {
   }
   return (
     <div className="activityTree">
-      <p>{tr("Можно выбрать несколько занятий.")}</p>
+
       {order.map((i) => {
         const [name, Icon, color] = cats[i],
           open = expanded.has(i);

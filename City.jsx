@@ -1,5 +1,6 @@
+import { FriendPins } from "./Friends";
 import { Layers } from "./MapExtras";
-import { Star } from "@phosphor-icons/react";
+import { Star, Info } from "@phosphor-icons/react";
 import { tr } from "./locale";
 import { places } from "./places";
 import footprints from "./footprints.json";
@@ -596,6 +597,7 @@ export default function City({
   return (
     <>
       <div className="city" ref={box} />
+      {!route && <FriendPins map={map} social={x.social} />}
       <Layers map={map} x={x} route={route} dark={dark} />
       {map &&
         pins.map((p, i) => (
@@ -608,13 +610,21 @@ export default function City({
             number={route && pins.length > 1 ? i + 1 : null}
           />
         ))}
-      <a
-        className="credit"
-        href="https://www.openstreetmap.org/copyright"
-        target="_blank"
-      >
-        © OpenStreetMap · OpenFreeMap
-      </a>
+      <details className="credit">
+        <summary aria-label={tr("Источники карты")}>
+          <Info size={17} />
+        </summary>
+        <a
+          href="https://www.openstreetmap.org/copyright"
+          target="_blank"
+          rel="noreferrer"
+        >
+          © OpenStreetMap
+        </a>
+        <a href="https://openfreemap.org/" target="_blank" rel="noreferrer">
+          OpenFreeMap
+        </a>
+      </details>
     </>
   );
 }

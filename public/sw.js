@@ -1,4 +1,4 @@
-const version = "ruvi-v1";
+const version = "ruvy-v2";
 self.addEventListener("install", (event) =>
   event.waitUntil(
     (async () => {
@@ -8,6 +8,7 @@ self.addEventListener("install", (event) =>
       await cache.put("/", index);
       await cache.addAll([
         "/app.webmanifest",
+        "/walks.svg",
         "/ruvi-192.png",
         "/ruvi-512.png",
         ...Array.from(
@@ -23,7 +24,8 @@ self.addEventListener("activate", (e) =>
   e.waitUntil(
     (async () => {
       for (const k of await caches.keys())
-        if (k.startsWith("ruvi-") && k !== version) await caches.delete(k);
+        if ((k.startsWith("ruvi-") || k.startsWith("ruvy-")) && k !== version)
+          await caches.delete(k);
       await self.clients.claim();
     })(),
   ),

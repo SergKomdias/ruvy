@@ -138,7 +138,9 @@ export async function requestRoute(
   cache.set(key, result);
   return result;
 }
+import { Trust } from "./Trust";
 export function Routing({
+  x,
   share,
   route,
   setRoute,
@@ -226,6 +228,20 @@ export function Routing({
         </button>
       </div>
       <div className="routeDetails">
+        {route.source && <Trust x={x} post={route.source} />}
+        {route.source?.tour && (
+          <details className="tourGuide" open={expanded}>
+            <summary>{route.source.tour.title}</summary>
+            {items.map((p, i) => (
+              <div key={p.id}>
+                <b>
+                  {i + 1}. {p.name}
+                </b>
+                <p>{route.source.tour.notes[i]}</p>
+              </div>
+            ))}
+          </details>
+        )}
         <button className="sendTrip" onClick={share}>
           {tr("Поделиться маршрутом")}
         </button>

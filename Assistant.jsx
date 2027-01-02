@@ -6,7 +6,7 @@ import { cats } from "./places";
 
 export function recommended(profile, saved, items, history = [], choices = {}) {
   const weights = Array(10).fill(0);
-  const extras = [5, 3, 3, 3, 2, 6, 4, 8, 3, 3, 2, 4, 1, 9, 5];
+  const extras = [5, 3, 3, 3, 2, 6, 4, 8, 3, 3, 2, 4, 1, null, 5];
   for (const id of profile.likes) {
     const c = id >= 10 ? extras[id - 10] : id;
     if (c) weights[c] += id >= 10 ? 3 : 4;

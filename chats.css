@@ -1,0 +1,1545 @@
+.inbox,
+.thread,
+.friendPane {
+  --panel: var(--soft);
+  --quiet: var(--muted);
+}
+.inbox {
+  max-width: 740px;
+  margin: 20px auto 45px;
+}
+.inbox button:disabled,
+.thread button:disabled {
+  opacity: 0.55;
+}
+.boxTitle,
+.threadRow,
+.friendTop,
+.inviteActions,
+.friendCompact,
+.chatHeader,
+.chatTools .friendCode,
+.messageComposer > div,
+.contactLine,
+.chatSearch,
+.chatTabs,
+.stamp,
+.joinBox,
+.shortCode,
+.messageActions > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.boxTitle h1 {
+  margin: 0 auto 0 0;
+  letter-spacing: -0.055em;
+  font-size: clamp(24px, 4vw, 34px);
+}
+.inbox .round,
+.thread .round,
+.friendCompact .round,
+.joinBox .round {
+  height: 42px;
+  width: 42px;
+  font-size: 16px;
+  box-shadow: none;
+  background: var(--panel);
+  flex: none;
+}
+.inbox .pill,
+.thread .pill,
+.joinBox .pill,
+.friendTop .pill {
+  height: 40px;
+  box-shadow: none;
+  font-size: 14px;
+  padding: 0 14px;
+}
+.inbox .yellow,
+.thread .yellow,
+.friendCompact .round.yellow,
+.joinBox .yellow {
+  background: var(--gold);
+  color: #131316;
+}
+.chatSearch {
+  background: var(--panel);
+  border-radius: 18px;
+  padding: 0 15px;
+  margin: 18px 0 14px;
+  color: var(--muted);
+}
+.chatSearch input,
+.groupTitle,
+.chatTools input:not([type="checkbox"]):not([type="range"]) {
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  border-radius: 16px;
+  padding: 0 14px;
+  font-size: 16px;
+  outline: none;
+}
+.chatSearch input {
+  color: var(--ink);
+  background: none;
+  padding: 0;
+}
+.chatTabs {
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.chatTabs button {
+  flex: 1;
+  height: 39px;
+  background: var(--panel);
+  border-radius: 14px;
+  font-size: 14px;
+}
+.chatTabs button[aria-pressed="true"] {
+  background: var(--gold);
+  color: #131313;
+}
+.chatEmpty {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(24px, 6vh, 70px) 16px;
+}
+.chatEmpty > svg {
+  width: 80px;
+  height: 80px;
+  color: #e7af00;
+  transform: rotate(-9deg);
+}
+.chatEmpty b {
+  font-size: 24px;
+  letter-spacing: -0.045em;
+}
+.chatEmpty p {
+  max-width: 320px;
+  font-weight: 500;
+  color: var(--quiet);
+  margin: 0 0 8px;
+  line-height: 1.45;
+}
+.threadRow,
+.contactLine {
+  width: 100%;
+  text-align: left;
+  justify-content: flex-start;
+  padding: 9px 0;
+  gap: 14px;
+}
+.threadRow > div:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.threadRow strong,
+.threadRow small,
+.quote span {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.threadRow small,
+.threadRow time {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 14px;
+  margin-top: 5px;
+}
+.threadRow > span:last-child {
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+}
+.threadRow span > b {
+  background: var(--gold);
+  color: #111;
+  border-radius: 15px;
+  min-width: 23px;
+  line-height: 23px;
+  text-align: center;
+  font-size: 12px;
+}
+.threadRow .profileHero {
+  width: 58px;
+  height: 58px;
+  flex: none;
+  border-radius: 50%;
+  padding: 9px;
+}
+.threadRow .avatar {
+  width: 40px;
+  height: 40px;
+}
+.threadRow .nameBox {
+  display: none;
+}
+.contactLine .profileHero,
+.friendCompact .profileHero,
+.chatHeader .profileHero {
+  flex: 1;
+  padding: 12px 16px;
+  gap: 14px;
+  min-width: 0;
+  border-radius: 18px;
+}
+.contactLine .avatar,
+.friendCompact .avatar,
+.chatHeader .avatar {
+  height: 38px;
+  width: 38px;
+  font-size: 17px;
+}
+.contactLine .profileHero .decor,
+.friendCompact .profileHero .decor,
+.chatHeader .profileHero .decor {
+  font-size: 18px;
+}
+.contactLine .nameLine,
+.friendCompact .nameLine,
+.chatHeader .nameLine {
+  min-height: 34px;
+}
+.contactLine .decor span,
+.friendCompact .decor span,
+.chatHeader .decor span {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.inbox .primary,
+.thread .primary {
+  width: 100%;
+  border-radius: 16px;
+  min-height: 46px;
+  padding: 10px 14px;
+  margin: 6px 0;
+}
+main .tabPage.chatting {
+  inset: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--soft);
+}
+.thread {
+  background: var(--white);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  max-width: 920px;
+  margin: auto;
+  position: relative;
+  isolation: isolate;
+}
+.chatHeader {
+  padding: max(8px, env(safe-area-inset-top)) 12px 8px;
+  gap: 9px;
+}
+.chatName {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+.thread [role="alert"] {
+  padding: 8px 15px;
+  color: #ed5850;
+}
+.log {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px max(12px, 3%);
+  overscroll-behavior: contain;
+  overflow-anchor: auto;
+}
+.privacyToggle.row {
+  justify-content: space-between;
+  text-align: left;
+}
+.privacyToggle > span {
+  flex: none;
+  width: 46px;
+  height: 27px;
+  border-radius: 18px;
+  padding: 3px;
+  background: #85858d66;
+  transition: background 0.22s;
+}
+.privacyToggle > span::after {
+  content: "";
+  display: block;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 4px #0002;
+  transition: transform 0.26s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+.privacyToggle[aria-checked="true"] > span {
+  background: var(--gold);
+}
+.privacyToggle[aria-checked="true"] > span::after {
+  transform: translateX(19px);
+  background: #161616;
+}
+#presenceHint {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.messageRow {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 7px;
+}
+.messageRow.mine {
+  justify-content: flex-end;
+}
+.bubble {
+  padding: 9px 12px 4px;
+  max-width: min(84%, 500px);
+  background: var(--white);
+  border-radius: 20px 20px 20px 5px;
+  box-shadow: 0 1px 3px #1010140d;
+  overflow-wrap: anywhere;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.38;
+  min-width: 90px;
+}
+.mine .bubble {
+  border-radius: 20px 20px 5px 20px;
+  background: #ffeb91;
+  color: #22201a;
+}
+.dark .mine .bubble {
+  background: #52451a;
+  color: #fff7dd;
+}
+.authorName {
+  font-size: 13px;
+  color: #a86c05;
+  display: block;
+  margin: 0 0 4px;
+}
+.dark .authorName {
+  color: #ffcf55;
+}
+.stamp {
+  gap: 6px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.stamp time {
+  opacity: 0.66;
+  margin-left: auto;
+}
+.stamp > button {
+  min-height: 27px;
+  min-width: 28px;
+  font-size: 15px;
+}
+.stamp .reactCount {
+  background: #8882;
+  border-radius: 30px;
+  padding: 2px 7px;
+  gap: 4px;
+  font-size: 12px;
+}
+.stamp .reactCount[aria-pressed="true"] {
+  background: var(--gold);
+  color: black;
+}
+.msgText {
+  white-space: pre-wrap;
+}
+.dayLabel,
+.older {
+  margin: 10px auto 14px;
+  display: block;
+  width: max-content;
+  border-radius: 20px;
+  background: var(--white);
+  font-size: 12px;
+  padding: 5px 11px;
+}
+.msgPhoto,
+.bubble video,
+.chatTools canvas,
+.chatTools video {
+  display: block;
+  max-width: 100%;
+  max-height: 36dvh;
+  object-fit: contain;
+  border-radius: 14px;
+  margin: auto;
+}
+.messageActions {
+  display: grid;
+  gap: 5px;
+  min-width: min(205px, 60vw);
+  padding: 8px 2px;
+  animation: swap 0.2s;
+}
+.messageActions > button {
+  justify-content: flex-start;
+  min-height: 30px;
+  font-weight: 650;
+  font-size: 14px;
+}
+.messageActions > div {
+  justify-content: space-between;
+  gap: 3px;
+}
+.messageActions > div button {
+  border-radius: 50%;
+  background: #ffffffab;
+  width: 35px;
+  height: 35px;
+  color: #c48a00;
+}
+.messageActions > div button:first-child {
+  color: #e44565;
+}
+.messageActions > div button:nth-child(2) {
+  color: #368cea;
+}
+.messageActions > div button:nth-child(3) {
+  color: #ef672a;
+}
+.redText {
+  color: #dd4343;
+}
+.dark .redText {
+  color: #ff9797;
+}
+.messageComposer {
+  padding: 9px 12px max(10px, env(safe-area-inset-bottom));
+}
+.messageComposer .draftBox {
+  background: var(--soft);
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  min-width: 0;
+  flex: 1;
+  min-height: 44px;
+  max-height: 110px;
+  field-sizing: content;
+  line-height: 22px;
+  resize: none;
+  padding: 11px 15px;
+  outline: 0;
+  border: 0;
+  border-radius: 22px;
+  margin: 0;
+}
+.quote {
+  display: flex;
+  justify-content: space-between;
+  background: #8882;
+  text-align: left;
+  width: 100%;
+  font-size: 13px;
+  border-radius: 11px;
+  padding: 9px;
+  gap: 8px;
+  overflow: hidden;
+  white-space: nowrap;
+  margin: 0 0 7px;
+}
+.chatTools {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 14px 16px max(18px, env(safe-area-inset-bottom));
+  border-radius: 24px 24px 0 0;
+  max-height: 71dvh;
+  overflow: auto;
+  box-shadow: 0 -8px 28px #0001;
+  animation: swap 0.22s;
+  overscroll-behavior: contain;
+}
+.chatTools h3 {
+  margin: 7px 48px 10px 0;
+  font-size: 21px;
+  letter-spacing: -0.04em;
+}
+.chatTools .dismissTool {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  z-index: 1;
+}
+.toolGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.toolGrid button {
+  flex-direction: column;
+  padding: 13px 5px;
+  background: var(--soft);
+  border-radius: 18px;
+  font-size: 13px;
+  min-height: 88px;
+}
+.toolGrid svg {
+  width: 31px;
+  height: 31px;
+  color: #389ade;
+}
+.toolGrid button:nth-child(2n) svg {
+  color: #a16aec;
+}
+.toolGrid button:nth-child(3n) svg {
+  color: #cb9500;
+}
+.chatTools label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.chatTools input[type="range"] {
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  accent-color: #c99500;
+}
+.chatTools input[type="checkbox"] {
+  height: 22px;
+  width: 22px;
+  accent-color: #efbc00;
+}
+.chatTools [hidden],
+.scanBox [hidden] {
+  display: none !important;
+}
+.chatTools .wrap .pill {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  height: auto;
+  min-height: 38px;
+  background: var(--soft);
+}
+.chatTools .wrap .pill.yellow {
+  background: var(--gold);
+}
+.pickRow,
+.linkedPlace {
+  display: flex;
+  width: 100%;
+  justify-content: flex-start;
+  gap: 10px;
+  text-align: left;
+  background: var(--soft);
+  padding: 10px;
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+.pickRow img,
+.linkedPlace img {
+  width: 54px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 13px;
+}
+.pickRow small,
+.linkedPlace small,
+.ballot small {
+  display: block;
+  opacity: 0.8;
+  font-size: 13px;
+  margin: 5px 0;
+  font-weight: 500;
+}
+.ballot {
+  min-width: min(62vw, 310px);
+  padding: 4px;
+}
+.ballot b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ballotOption {
+  display: flex;
+  isolation: isolate;
+  position: relative;
+  text-align: left;
+  width: 100%;
+  background: #8882;
+  border-radius: 12px;
+  overflow: hidden;
+  padding: 10px;
+  justify-content: space-between;
+  margin: 6px 0;
+  font-size: 14px;
+}
+.ballotOption i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: #7773;
+  transition: width 0.24s;
+  z-index: -1;
+}
+.ballotOption[aria-pressed="true"] i {
+  background: #d2a6006b;
+}
+.ballotOption span {
+  flex: 1;
+}
+.viewPlace {
+  padding: 5px 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+.inviteBox {
+  background: #191a1e;
+  color: white;
+  display: grid;
+  padding: 16px;
+  gap: 14px;
+  border-radius: 23px;
+}
+.shortCode {
+  justify-content: center;
+  color: #ffda00;
+  gap: 15px;
+}
+.shortCode span {
+  color: white;
+  font-size: 13px;
+}
+.shortCode b {
+  font-size: 29px;
+  letter-spacing: 0.12em;
+}
+.inviteActions {
+  gap: 6px;
+}
+.inviteActions button {
+  flex: 1;
+  min-width: 0;
+  color: white;
+  font-size: clamp(10px, 3.1vw, 13px);
+  background: #303136;
+  border-radius: 15px;
+  padding: 12px 3px;
+  flex-direction: column;
+}
+.inviteActions button svg {
+  color: #ffda00;
+  height: 25px;
+  width: 25px;
+}
+.inviteActions button[aria-pressed="true"] {
+  background: #ffda00;
+  color: #111;
+}
+.inviteActions button[aria-pressed="true"] svg {
+  color: #111;
+}
+.myQR,
+.scanBox {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+.myQR img,
+.scanBox video {
+  width: min(100%, 255px);
+  border-radius: 22px;
+}
+.scanBox video {
+  max-height: 30dvh;
+  object-fit: cover;
+}
+.scanBox label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.friendPane .friendItem {
+  padding: 0;
+  gap: 9px;
+}
+.friendTop {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.friendTop .pill {
+  font-size: 12px;
+  padding: 0 11px;
+}
+.friendSummary {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  text-align: left;
+}
+.friendSummary > svg {
+  position: absolute;
+  right: 9px;
+  width: 17px;
+  color: #111;
+  background: #ffffffc9;
+  border-radius: 50%;
+}
+.friendSummary .profileHero {
+  padding-right: 33px;
+}
+.joined,
+.joinBox {
+  background: var(--soft);
+  padding: 12px;
+  border-radius: 15px;
+  flex-wrap: wrap;
+}
+.joined {
+  position: sticky;
+  top: 55px;
+  z-index: 4;
+  background: #ffda00;
+  color: #141414;
+}
+@media (max-width: 380px) {
+  .inbox .pill,
+  .friendPane .pill {
+    font-size: 12px;
+    padding: 0 10px;
+  }
+  .chatHeader {
+    gap: 6px;
+  }
+  .chatHeader .profileHero {
+    padding: 10px;
+    gap: 11px;
+  }
+  .boxTitle {
+    gap: 6px;
+  }
+  .thread .round {
+    width: 37px;
+    height: 37px;
+  }
+  .boxTitle h1 {
+    font-size: 21px;
+  }
+}
+.unreadBadge {
+  position: absolute;
+  top: 3px;
+  left: 54%;
+  background: var(--gold);
+  color: #111;
+  border-radius: 15px;
+  padding: 2px 5px;
+  font-size: 11px;
+  min-width: 19px;
+}
+.thread .chatHeader .profileHero.miniHero {
+  padding: 9px 14px;
+  gap: 14px;
+}
+.chatHeader .profileHero.miniHero .avatar,
+.friendCompact .profileHero.miniHero .avatar,
+.contactLine .profileHero.miniHero .avatar {
+  height: 37px;
+  width: 37px;
+  font-size: 17px;
+}
+.threadRow .profileHero.miniHero {
+  width: 58px;
+  height: 58px;
+  flex: none;
+  border-radius: 50%;
+  padding: 9px;
+}
+.threadRow .profileHero.miniHero .avatar {
+  width: 40px;
+  height: 40px;
+}
+.thread .chatHeader .profileHero .nameLine,
+.friendCompact .profileHero .nameLine,
+.contactLine .profileHero .nameLine {
+  min-height: 32px;
+}
+.thread .chatHeader .nameLine h1.decor,
+.friendCompact .nameLine h1.decor,
+.contactLine .nameLine h1.decor {
+  font-size: 18px;
+}
+.friendPane .friendCompact .profileHero {
+  padding: 12px 32px 12px 14px;
+}
+.threadRow > span {
+  flex: none;
+}
+.threadRow div small {
+  max-height: 1.4em;
+}
+.thread .chatTools label.pill {
+  height: 40px;
+}
+@media (max-width: 365px) {
+  .inbox .boxTitle h1 {
+    font-size: 19px;
+  }
+  .boxTitle .pill {
+    padding: 0 9px;
+  }
+  .friendTop .pill {
+    font-size: 11px;
+  }
+  .ballot {
+    min-width: min(58vw, 260px);
+  }
+}
+.credit {
+  position: absolute;
+  bottom: 4px;
+  right: 7px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  padding: 3px;
+  z-index: 5;
+}
+.credit summary {
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  list-style: none;
+}
+.credit summary::-webkit-details-marker {
+  display: none;
+}
+.credit[open] {
+  padding: 8px 12px;
+}
+.credit a {
+  margin: 5px;
+  color: inherit;
+  font-size: 12px;
+}
+.profileHero .avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  letter-spacing: 0;
+  text-indent: 0;
+  padding: 0;
+  font-weight: 750;
+}
+.threadRow .profileHero.miniHero,
+.senderAvatar .profileHero.miniHero {
+  background: transparent;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  gap: 0;
+  grid-template-columns: 1fr;
+  flex: none;
+}
+.threadRow .profileHero.miniHero .avatar,
+.senderAvatar .profileHero.miniHero .avatar {
+  margin: 0;
+}
+.senderAvatar .profileHero.miniHero {
+  height: 40px;
+  width: 40px;
+}
+.senderAvatar .profileHero.miniHero .avatar {
+  height: 30px;
+  width: 30px;
+  font-size: 14px;
+}
+.senderAvatar .nameBox {
+  display: none;
+}
+.senderAvatar {
+  align-self: flex-end;
+  flex: none;
+}
+.messageRow {
+  gap: 4px;
+}
+.messageRow:not(.mine) .bubble {
+  max-width: calc(100% - 46px);
+}
+.memberOpen {
+  width: 100%;
+  min-width: 0;
+}
+.memberOpen .profileHero {
+  flex: 1;
+}
+.appleIcon {
+  display: inline-block;
+  background-size: 6587.5% 6587.5%;
+  height: 1.3em;
+  width: 1.3em;
+  vertical-align: -0.24em;
+  flex: none;
+}
+.emojiSlide {
+  flex: none;
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  pointer-events: none;
+}
+.emojiSlide > div {
+  overflow: hidden;
+  min-height: 0;
+  transform: translateY(10px);
+}
+.emojiSlide[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  pointer-events: auto;
+}
+.emojiSlide[data-open="true"] > div {
+  transform: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .emojiSlide {
+    transition:
+      grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.25, 1),
+      opacity 0.22s ease;
+  }
+  .emojiSlide[data-open="true"] {
+    transition-duration: 0.38s, 0.32s;
+  }
+  .emojiSlide > div {
+    transition: transform 0.32s ease-in-out;
+  }
+  .messageComposer button[aria-expanded] {
+    transition:
+      background-color 0.25s,
+      color 0.25s;
+  }
+}
+.messageComposer .round[aria-expanded="true"] {
+  background: var(--gold);
+  color: #151515;
+}
+.emojiTray {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+  gap: 4px;
+  padding: 10px;
+  max-height: 32dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.emojiTray button,
+.messageActions > div button {
+  font-size: 21px;
+  min-height: 38px;
+}
+.messageActions > div {
+  flex-wrap: wrap;
+  max-width: 260px;
+}
+.stamp .reactCount .appleIcon,
+.stamp .gem {
+  font-size: 16px;
+}
+.msgText .gem {
+  vertical-align: middle;
+  font-size: 23px;
+}
+.voiceNote,
+.recordingBar {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: space-between;
+}
+.voiceNote {
+  width: min(59vw, 270px);
+}
+.voiceNote button {
+  padding: 0;
+}
+.soundBars {
+  flex: 1;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 1px;
+  height: 36px;
+}
+.soundBars i {
+  background: currentColor;
+  border-radius: 5px;
+  flex: 1;
+}
+.messageComposer .recordingBar {
+  position: static;
+  inset: auto;
+  width: 100%;
+  transform: none;
+  box-shadow: none;
+  overflow: visible;
+  padding: 0;
+  background: none;
+}
+.messageComposer > div:has(.recordingBar) > :not(.recordingBar) {
+  display: none;
+}
+.voiceText {
+  font-size: 14px;
+  padding: 9px 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .thread {
+    animation: chatEnter 0.28s cubic-bezier(0.2, 0.8, 0.22, 1) both;
+  }
+  .thread.threadExit {
+    animation: chatEnter 0.2s ease-in reverse both;
+    pointer-events: none;
+  }
+  .inbox {
+    animation: chatList 0.24s ease-out both;
+  }
+  @keyframes chatEnter {
+    from {
+      opacity: 0;
+      transform: translateX(12%);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes chatList {
+    from {
+      opacity: 0;
+      transform: translateX(-4%);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+.draftBox {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow: auto;
+  text-align: left;
+  cursor: text;
+}
+.draftBox:empty:before {
+  content: attr(data-placeholder);
+  color: var(--muted);
+  pointer-events: none;
+}
+.draftBox .gem {
+  vertical-align: middle;
+  font-size: 19px;
+}
+.messageActions .emojiTray {
+  max-height: 21dvh;
+  padding: 0;
+  grid-template-columns: repeat(auto-fit, minmax(32px, 1fr));
+}
+.messageActions .emojiTray button {
+  font-size: 18px;
+}
+.profileBody > .authorTrust,
+.chatTools > .authorTrust {
+  display: block;
+  color: var(--muted);
+  margin: 10px 6px 0;
+  font-size: 14px;
+}
+
+.personPage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--white);
+  color: var(--ink);
+  overscroll-behavior: contain;
+  overflow: auto;
+  box-sizing: border-box;
+  outline: 0;
+}
+.personPage::backdrop {
+  background: transparent;
+}
+.personBody {
+  width: min(100%, 720px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: max(12px, env(safe-area-inset-top)) 16px
+    max(24px, env(safe-area-inset-bottom));
+}
+.personBody > header {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.personBody header h2 {
+  text-align: center;
+  margin: 0;
+  font-size: 20px;
+}
+.personBody > .profileHero.miniHero {
+  flex: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+  min-height: clamp(245px, 35dvh, 360px);
+  background-size:
+    100% 100%,
+    auto 404%;
+  border-radius: 26px;
+  padding: 34px 16px 22px;
+}
+.personBody > .profileHero.miniHero .avatar {
+  width: 100px;
+  height: 100px;
+  font-size: 42px;
+}
+.personBody .nameBox {
+  flex: none;
+  max-width: 100%;
+}
+.personBody .nameLine {
+  justify-content: center;
+}
+.personBody > .profileHero.miniHero .nameLine h1.decor {
+  font-size: clamp(30px, 8vw, 44px);
+  text-align: center;
+}
+.personBody .miniHero .nameLine .gem {
+  font-size: 30px;
+}
+.personBody > .authorTrust {
+  font-size: 14px;
+  text-align: center;
+  color: var(--muted);
+}
+.thread .personBody > .row,
+.thread .personBody > .primary {
+  margin: 0;
+  width: 100%;
+  min-height: 54px;
+  gap: 12px;
+}
+.thread .personBody > .row {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  justify-content: flex-start;
+}
+
+.personBody > .row > svg:first-child {
+  margin: 0;
+  flex: none;
+}
+.personPage[open] .personBody > .profileHero.miniHero {
+  width: 100%;
+}
+.personBody .groupSummary {
+  text-align: center;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.groupSummary b,
+.noPictures,
+.receiptDialog h4 {
+  font-size: 14px;
+  color: var(--muted);
+}
+.groupSummary p {
+  margin: 8px 0;
+  line-height: 1.45;
+}
+.groupTabs {
+  display: flex;
+  background: var(--panel);
+  border-radius: 18px;
+  padding: 4px;
+  gap: 2px;
+}
+.groupTabs button {
+  flex: 1;
+  min-height: 40px;
+  font-size: 14px;
+  font-weight: 650;
+  border-radius: 14px;
+  padding: 0 4px;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+.groupTabs [aria-pressed="true"],
+.messageActions [aria-pressed="true"] {
+  background: var(--gold);
+  color: #111;
+}
+.personBody .groupPanel .contactLine {
+  margin-bottom: 6px;
+}
+.personBody .groupPanel .memberOpen .profileHero.miniHero,
+.receiptUser .profileHero.miniHero {
+  flex: 1;
+  min-height: 0;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 12px 10px;
+  border-radius: 16px;
+  background: none;
+  color: inherit;
+}
+.personBody .groupPanel .memberOpen .profileHero.miniHero .avatar,
+.receiptUser .miniHero .avatar {
+  height: 42px;
+  width: 42px;
+  font-size: 18px;
+  flex: none;
+}
+.personBody .groupPanel .memberOpen .miniHero .nameBox {
+  flex: 1;
+  min-width: 0;
+}
+.personBody .groupPanel .memberOpen .miniHero .nameLine {
+  justify-content: flex-start;
+}
+.personBody .groupPanel .memberOpen .miniHero .nameLine h1.decor,
+.receiptUser .miniHero .nameLine h1.decor {
+  font-size: 20px;
+}
+.personBody .groupPanel .memberOpen .miniHero .gem {
+  font-size: 18px;
+}
+.personBody textarea,
+.personBody input:not([hidden]) {
+  background: var(--panel);
+  color: inherit;
+  padding: 14px;
+  border: 0;
+  border-radius: 16px;
+  font: inherit;
+  min-width: 0;
+  resize: vertical;
+}
+.noPictures {
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  text-align: center;
+  padding: 40px 0;
+}
+.sharedGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.sharedGrid button {
+  aspect-ratio: 1;
+  padding: 0;
+  overflow: hidden;
+}
+.sharedGrid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.photoScreen,
+.receiptDialog {
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  background: var(--white);
+  outline: 0;
+}
+.photoScreen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  background: #09090b;
+  color: white;
+}
+.photoScreen > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.photoScreen > button {
+  position: absolute;
+  top: max(18px, env(safe-area-inset-top));
+  right: 16px;
+}
+.photoScreen footer,
+.receiptDialog header,
+.receiptUser {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.photoScreen footer {
+  position: absolute;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  left: 10%;
+  width: 80%;
+}
+.photoScreen .round {
+  background: #333b;
+  color: white;
+}
+.receiptDialog {
+  margin: auto auto 0;
+  width: min(100%, 480px);
+  max-width: 100%;
+  border-radius: 24px 24px 0 0;
+  padding: 16px 18px max(24px, env(safe-area-inset-bottom));
+  max-height: 72dvh;
+}
+.receiptDialog::backdrop {
+  background: #0006;
+}
+.receiptDialog header {
+  font-size: 19px;
+}
+.receiptDialog h4 {
+  margin: 14px 0 4px;
+}
+.receiptUser {
+  width: 100%;
+  min-width: 0;
+}
+.receiptUser .miniHero {
+  min-width: 0;
+}
+.receiptUser > .appleIcon,
+.receiptUser > .gem {
+  font-size: 23px;
+  flex: none;
+}
+.stamp .delivery {
+  min-width: 19px;
+  font-size: 17px;
+  display: grid;
+  place-items: center;
+  margin: 0 -4px;
+}
+.delivery span {
+  display: grid;
+  place-items: center;
+}
+.messageActions small {
+  display: block;
+  padding: 6px;
+  font-size: 12px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .personPage[open] {
+    animation: profileIn 0.38s cubic-bezier(0.18, 0.8, 0.22, 1) both;
+  }
+  @keyframes profileIn {
+    from {
+      opacity: 0;
+      transform: translateX(9%);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .personPage[open] .personBody {
+    animation: chatEnter 0.43s cubic-bezier(0.16, 0.78, 0.22, 1) both;
+  }
+  .receiptDialog[open],
+  .sharedGrid,
+  .noPictures,
+  .groupPanel,
+  .personBody > textarea,
+  .personBody > .row,
+  .photoScreen img,
+  .messageActions {
+    animation: appearChat 0.32s ease-out both;
+  }
+  .delivery > span,
+  .reactCount {
+    animation: stampIn 0.29s ease-out both;
+  }
+  @keyframes appearChat {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes stampIn {
+    from {
+      opacity: 0.1;
+      transform: scale(0.65);
+    }
+    70% {
+      transform: scale(1.08);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+.liveLine {
+  font-size: 12px;
+  line-height: 17px;
+  font-weight: 580;
+  text-shadow: none;
+  min-height: 17px;
+  max-width: 100%;
+}
+.liveLine > span {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.chatName .skin0 .liveLine {
+  color: #39320a;
+}
+.liveLine small {
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  min-width: 0;
+}
+.chatName .profileHero:not(.skin0) .liveLine > span {
+  background: #0c1019af;
+  color: white;
+  width: fit-content;
+  max-width: 100%;
+  padding: 1px 7px;
+  border-radius: 15px;
+}
+.liveDot {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: #1db86c;
+}
+.skin0 .liveDot {
+  background: #147347;
+}
+.liveLine .dots,
+.liveLine .levels {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 13px;
+  flex: none;
+}
+.liveLine i i {
+  width: 3px;
+  height: 3px;
+  border-radius: 4px;
+  background: currentColor;
+}
+.liveLine .levels i {
+  height: 6px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .liveLine > span {
+    animation: lineFade 0.24s ease-out both;
+  }
+  .liveLine i i {
+    animation: typeDots 1s ease-in-out infinite;
+  }
+  .liveLine .levels i {
+    animation-name: voicePulse;
+    animation-duration: 0.7s;
+  }
+  .liveLine i i:nth-child(2) {
+    animation-delay: 0.13s;
+  }
+  .liveLine i i:nth-child(3) {
+    animation-delay: 0.26s;
+  }
+  @keyframes typeDots {
+    0%,
+    65%,
+    100% {
+      transform: translateY(1px);
+      opacity: 0.5;
+    }
+    30% {
+      transform: translateY(-2px);
+      opacity: 1;
+    }
+  }
+  @keyframes voicePulse {
+    50% {
+      transform: scaleY(2);
+    }
+  }
+  @keyframes lineFade {
+    from {
+      opacity: 0;
+      transform: translateY(3px);
+    }
+  }
+}
+.sendFlight {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  top: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout paint;
+  border-radius: 21px;
+  will-change: transform;
+}
+.sendFlight .bubble {
+  width: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+  box-shadow: none;
+}

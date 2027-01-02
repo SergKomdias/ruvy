@@ -21,5 +21,5 @@ const body = names
   .join("\r\n\r\n");
 writeFileSync(
   "public/ruvi-activities.txt",
-  "\uFEFFruvi. Дерево развлечений\r\n\r\n" + body + "\r\n",
+  "\uFEFFruvy. Дерево развлечений\r\n\r\n" + body + "\r\n",
 );

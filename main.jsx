@@ -1,3 +1,10 @@
+import { WallpaperButton } from "./Wallpapers";
+import { usePresence } from "./Presence";
+import { Chats, useUnread } from "./Chats";
+import { ChatCircleDots } from "@phosphor-icons/react";
+import { Trust } from "./Trust";
+import { useRewards, Rewards } from "./Rewards";
+import { useFriends, Friends } from "./Friends";
 import { Journey, useJourney, VenueTools } from "./Journey";
 import { Preview } from "./MapExtras";
 import {
@@ -16,7 +23,7 @@ import {
   subscribeLanguage,
   localeSnapshot,
 } from "./locale";
-import { selectionFor } from "./preferences";
+import { selectionFor, migratePreferences } from "./preferences";
 import { ActivityTree } from "./ActivityTree";
 import { learn, topic, record } from "./preferences";
 import { useDetails } from "./useDetails";
@@ -76,11 +83,16 @@ import "./style.css";
 import "./screens.css";
 import "./discovery.css";
 import "./polish.css";
+import "./identity.css";
+import "./chats.css";
 import { recommended, roll, useAssistant, Assistant } from "./Assistant";
 import Prices from "./Prices";
 function useLocal(k, init) {
-  const [v, set] = useState(
-    () => JSON.parse(localStorage.getItem(k) ?? "null") ?? init,
+  const [v, set] = useState(() =>
+    migratePreferences(
+      k,
+      JSON.parse(localStorage.getItem(k) ?? "null") ?? init,
+    ),
   );
   useEffect(() => localStorage.setItem(k, JSON.stringify(v)), [v]);
   return [v, set];
@@ -271,7 +283,7 @@ function App() {
     setPreviousCard(null);
     if (p) setRoute(null);
 
-    if (["Мир", "Профиль", "Популярное"].includes(p)) {
+    if (["Мир", "Чаты", "Профиль", "Популярное"].includes(p)) {
       setPage(p);
       p = "";
     }
@@ -333,6 +345,8 @@ function App() {
   function reset() {
     focusOn(null);
     F([]);
+    SourceMode("all");
+    localStorage.removeItem("placeSource");
     C(suggested);
     setMulti(false);
     B("");
@@ -387,8 +401,12 @@ function App() {
       }),
     [],
   );
+  const [sourceMode, SourceMode] = useState(
+    () => localStorage.getItem("placeSource") || "all",
+  );
   const combined = React.useMemo(() => {
     const byId = new Map(catalogue.map((p) => [p.id, p]));
+    for (const p of extra.hiddenPlaces) byId.set(p.id, hydrate(p));
     for (const p of extra.feed.places)
       byId.set(
         p.id,
@@ -401,13 +419,14 @@ function App() {
           description: p.text,
           photo: p.photo,
           community: true,
+          authorPost: p,
         }),
       );
 
     for (const v of [...bookmarks, ...found])
       if (!byId.has(v.id)) byId.set(v.id, hydrate(v));
     return [...byId.values()];
-  }, [bookmarks, found, extra.feed.places]);
+  }, [bookmarks, found, extra.feed.places, extra.hiddenPlaces]);
   const byId = React.useMemo(
     () => new Map(combined.map((p) => [String(p.id), p])),
     [combined],
@@ -426,14 +445,23 @@ function App() {
     () => new Map(combined.map((p) => [p.id, selectionFor(p, choices)])),
     [combined, choices],
   );
-  const available = React.useMemo(
+  const sourced = React.useMemo(
     () =>
       combined.filter(
+        (p) =>
+          sourceMode === "all" ||
+          (sourceMode === "users" ? !!p.community : !p.community),
+      ),
+    [sourceMode, combined],
+  );
+  const available = React.useMemo(
+    () =>
+      sourced.filter(
         (p) =>
           votes.get(p.id) === 1 ||
           (!votes.get(p.id) && !learned.hidden.has(topic(p))),
       ),
-    [combined, learned, votes],
+    [sourced, learned, votes],
   );
   const allowed = React.useMemo(
     () => new Set(available.map((p) => p.id)),
@@ -480,13 +508,13 @@ function App() {
       : 0);
   const pool = React.useMemo(
     () =>
-      combined
+      sourced
         .filter((p) => match(p, filters, saved))
         .map((p) => [p, score(p), distance(p.xy, from)])
         .sort((a, b) => (nearby ? a[2] - b[2] : b[1] - a[1]))
         .map((a) => a[0]),
     [
-      combined,
+      sourced,
       filters,
       saved,
       profile,
@@ -604,10 +632,11 @@ function App() {
       a = options.length ? options : pins;
     return a[Math.floor(Math.random() * Math.min(35, a.length))];
   }
-  const openRoute = (items, back = false, driving = car) => {
+  const openRoute = (items, back = false, driving = car, source = null) => {
     open("Мир");
     setRoute({
       items,
+      source,
       origin: from,
       back,
       car: driving,
@@ -681,7 +710,7 @@ function App() {
               <small>
                 {distance(reference?.xy || from, v.xy).toFixed(1)}
                 {tr(" км")} {tr(reference ? "отсюда" : "от старта")}
-                {tr(!v.photo ? " · фото категории" : "")}
+                {tr(!v.photo ? " · иллюстрация" : "")}
               </small>
             </span>
             <CaretRight />
@@ -734,8 +763,39 @@ function App() {
       </div>
     );
   }
+  const [chatId, setChatId] = useState(null);
+  const [direct, setDirect] = useState(null);
+  const unread = useUnread(ready && !!extra.feed.me, page, chatId);
+  const inChat = page === "Чаты" && !!chatId;
+  function messageFriend(id) {
+    setDirect(id);
+    setChatId(null);
+    open("Чаты");
+  }
+  const rewards = useRewards({ ...extra, saved, byId });
+  const social = useFriends(
+    ready && !!extra.feed.me,
+    panel,
+    rewards.look,
+    toast,
+    open,
+  );
+  const presence = usePresence(
+    ready && !!social.data.code,
+    inChat ? chatId : null,
+  );
   const x = {
+    presence,
     ...extra,
+    profile,
+    rewards,
+    chatId,
+    setChatId,
+    direct,
+    setDirect,
+    messageFriend,
+    toast,
+    social,
     byId,
     api,
     card,
@@ -756,7 +816,11 @@ function App() {
       "Майдан Независимости",
   };
   const n =
-    filters.length + Number(!!budget) + Number(!!hours) + Number(!!limit);
+    filters.length +
+    Number(sourceMode !== "all") +
+    Number(!!budget) +
+    Number(!!hours) +
+    Number(!!limit);
   return (
     <main className={dark ? "dark" : ""}>
       {!ready ? (
@@ -770,53 +834,55 @@ function App() {
         />
       ) : (
         <>
-          <header>
-            <button
-              className="brand"
-              onClick={() => open("Меню")}
-              aria-label={tr("Меню")}
-            >
-              <b>
-                ruvi<i>.</i>
-              </b>
-              <List />
-            </button>
-            <div className="search">
+          {!inChat && (
+            <header>
               <button
-                className="searchMain"
-                aria-label={tr("Поиск")}
-                onClick={() => {
-                  Q("");
-                  setAI(false);
-                  open("Поиск");
-                }}
+                className="brand"
+                onClick={() => open("Меню")}
+                aria-label={tr("Меню")}
               >
-                <MagnifyingGlass />
-                <span>{tr("Куда пойти в Киеве?")}</span>
+                <b>
+                  ruvy<i>.</i>
+                </b>
+                <List />
               </button>
+              <div className="search">
+                <button
+                  className="searchMain"
+                  aria-label={tr("Поиск")}
+                  onClick={() => {
+                    Q("");
+                    setAI(false);
+                    open("Поиск");
+                  }}
+                >
+                  <MagnifyingGlass />
+                  <span>{tr("Куда пойти в Киеве?")}</span>
+                </button>
+                <button
+                  className="openAI"
+                  aria-label={tr("Чат с ИИ")}
+                  onClick={() => {
+                    setAI(true);
+                    open("Поиск");
+                  }}
+                >
+                  <Sparkle weight="fill" />
+                </button>
+              </div>
               <button
-                className="openAI"
-                aria-label={tr("Чат с ИИ")}
-                onClick={() => {
-                  setAI(true);
-                  open("Поиск");
-                }}
+                onPointerEnter={roll}
+                onFocus={roll}
+                className="lucky yellow"
+                onClick={() =>
+                  pins.length ? card(luckyPlace()) : open("Фильтры")
+                }
               >
-                <Sparkle weight="fill" />
+                <DiceFive weight="fill" />
+                {tr("Мне повезёт!")}
               </button>
-            </div>
-            <button
-              onPointerEnter={roll}
-              onFocus={roll}
-              className="lucky yellow"
-              onClick={() =>
-                pins.length ? card(luckyPlace()) : open("Фильтры")
-              }
-            >
-              <DiceFive weight="fill" />
-              {tr("Мне повезёт!")}
-            </button>
-          </header>
+            </header>
+          )}
           <section className="world" hidden={page !== "Мир"}>
             <City
               x={x}
@@ -844,6 +910,7 @@ function App() {
             />
             {route ? (
               <Routing
+                x={x}
                 share={() => extra.shareTrip(route)}
                 route={route}
                 setRoute={setRoute}
@@ -868,7 +935,7 @@ function App() {
                         className={"pill " + (active ? "yellow" : "")}
                         onClick={(e) => {
                           if (!i) {
-                            open("Дерево развлечений");
+                            open("Список");
                             return;
                           }
                           focusOn(null);
@@ -931,9 +998,15 @@ function App() {
             )}{" "}
           </section>
           {page !== "Мир" && (
-            <section className="tabPage fade" key={page}>
-              {page === "Профиль" ? (
+            <section
+              className={"tabPage fade" + (inChat ? " chatting" : "")}
+              key={page}
+            >
+              {page === "Чаты" ? (
+                <Chats x={x} />
+              ) : page === "Профиль" ? (
                 <Profile
+                  x={x}
                   go={extra.go}
                   profile={profile}
                   update={P}
@@ -945,7 +1018,7 @@ function App() {
               )}
             </section>
           )}
-          {!route && (
+          {!route && !inChat && (
             <footer>
               {page === "Мир" && (
                 <Rail bottom>
@@ -976,15 +1049,26 @@ function App() {
                   ))}
                 </Rail>
               )}
-              <nav>
+              <nav
+                className="jellyNav"
+                style={{
+                  "--tab": ["Популярное", "Мир", "Чаты", "Профиль"].indexOf(
+                    page,
+                  ),
+                }}
+              >
+                <div className="tabTrack" aria-hidden="true">
+                  <div key={page} />
+                </div>
                 {[
                   ["Популярное", Fire],
                   ["Мир", Globe],
+                  ["Чаты", ChatCircleDots],
                   ["Профиль", User],
                 ].map(([name, I], i) => (
                   <button
                     key={name}
-                    className={page === name ? "yellow" : ""}
+                    aria-current={page === name ? "page" : undefined}
                     onClick={() => {
                       if (i === 1) {
                         open("Мир");
@@ -1002,6 +1086,11 @@ function App() {
                   >
                     <I />
                     {tr(name)}
+                    {name === "Чаты" && unread > 0 && (
+                      <span className="unreadBadge">
+                        {unread > 99 ? "99+" : unread}
+                      </span>
+                    )}
                   </button>
                 ))}
               </nav>
@@ -1018,35 +1107,36 @@ function App() {
                   className="round"
                   aria-label={tr("Назад")}
                   onClick={(e) =>
-                    !p &&
-                    extra.parent &&
-                    [
-                      "Подобрать отдых",
-                      "Вместе",
-                      "Мой дневник",
-                      "Свайпы",
-                      "Слои карты",
-                      "Транспорт",
-                      "Укрытия",
-                      "Афиша",
-                      "Сообщество",
-                      "Новая подборка",
-                      "План на день",
-                      "Отзывы",
-                      "Добавить место",
-                      "Секретные места",
-                      "Антискука",
-                      "Установить ruvi",
-                    ].includes(panel)
-                      ? extra.go("Открытия")
-                      : previousCard
-                        ? (O(previousCard), D(""), setPreviousCard(null))
-                        : prev
-                          ? back()
-                          : e.currentTarget
-                              .closest("dialog")
-                              .querySelector(".handle")
-                              .click()
+                    panel === "Отзывы" && extra.target
+                      ? O(extra.target)
+                      : !p &&
+                          extra.parent &&
+                          [
+                            "Подобрать отдых",
+                            "Вместе",
+                            "Достижения",
+                            "Свайпы",
+                            "Слои карты",
+                            "Транспорт",
+                            "Укрытия",
+                            "Сегодня",
+                            "Сообщество",
+                            "Новая подборка",
+                            "План на день",
+                            "Отзывы",
+                            "Добавить место",
+                            "Антискука",
+                            "Установить ruvy",
+                          ].includes(panel)
+                        ? extra.go("Открытия")
+                        : previousCard
+                          ? (O(previousCard), D(""), setPreviousCard(null))
+                          : prev
+                            ? back()
+                            : e.currentTarget
+                                .closest("dialog")
+                                .querySelector(".handle")
+                                .click()
                   }
                 >
                   <ArrowLeft />
@@ -1082,6 +1172,8 @@ function App() {
                   </button>
                 )}
               </div>
+              {panel === "Друзья" && <Friends x={x} />}
+              {panel === "Оформление" && <Rewards x={x} />}
               <Journey x={x} mode={panel} />
               {panel === "Меню" && (
                 <>
@@ -1108,6 +1200,35 @@ function App() {
                       <CaretRight />
                     </button>
                   ))}
+                  <h3>{tr("Чаты")}</h3>
+                  <WallpaperButton />
+                  <h3>{tr("Конфиденциальность")}</h3>
+                  <button
+                    className="row privacyToggle"
+                    role="switch"
+                    aria-checked={!!social.data.hidePresence}
+                    disabled={
+                      social.busy ||
+                      typeof social.data.hidePresence !== "boolean"
+                    }
+                    aria-describedby="presenceHint"
+                    onClick={async () => {
+                      if (
+                        !(await social.send("privacy", {
+                          hidden: !social.data.hidePresence,
+                        }))
+                      )
+                        toast(tr("Не удалось сохранить"));
+                    }}
+                  >
+                    {tr("Скрывать статус в сети")}
+                    <span aria-hidden="true" />
+                  </button>
+                  <p id="presenceHint">
+                    {tr(
+                      "Если скрыть статус, вы и собеседники увидите только примерное время визита. Набор текста и запись голосовых тоже будут скрыты.",
+                    )}
+                  </p>
                   <h3 id="language-heading">{tr("Язык приложения")}</h3>
                   <div
                     className="wrap languageOptions"
@@ -1192,7 +1313,7 @@ function App() {
                   )}
                 </>
               )}
-              {panel === "Дерево развлечений" && (
+              {panel === "Список" && (
                 <ActivityTree
                   order={order}
                   items={searchable}
@@ -1289,6 +1410,22 @@ function App() {
                 ))}
               {panel === "Фильтры" && (
                 <>
+                  <h3>{tr("Источники мест")}</h3>
+                  <div className="wrap">
+                    {["all", "catalog", "users"].map((v, i) => (
+                      <button
+                        key={v}
+                        className={"pill " + (sourceMode === v ? "yellow" : "")}
+                        onClick={() => {
+                          SourceMode(v);
+                          localStorage.setItem("placeSource", v);
+                          focusOn(null);
+                        }}
+                      >
+                        {tr(["Все", "Только каталог", "От пользователей"][i])}
+                      </button>
+                    ))}
+                  </div>
                   <h3>{tr("Сколько остановок?")}</h3>
                   <div className="wrap">
                     {[1, 2, 3].map((i) => (
@@ -1514,14 +1651,15 @@ function App() {
                   <img
                     className="hero"
                     onError={(e) => {
-                      e.currentTarget.hidden = true;
+                      if (!e.currentTarget.src.includes("/illustrations/"))
+                        e.currentTarget.src = picture({ ...p, photo: null });
                     }}
                     src={picture(p)}
                     alt={tr(p.photo ? p.name : "Иллюстрация категории")}
                   />
                   {!p.photo && (
                     <small>
-                      {tr("Фото категории «")}
+                      {tr("Иллюстрация «")}
                       {tr(p.kind)}
                       {tr("». Снимка этого места пока нет.")}
                     </small>
@@ -1531,10 +1669,33 @@ function App() {
                     {tr(" мин")}
                   </h3>
                   <p>{p.description}</p>
-                  {p.community && (
+                  {p.hiddenGroup && (
+                    <p className="info">
+                      {tr(
+                        "Ищите детали с улицы. Фото могут быть архивными. Не заходите в закрытые дворы.",
+                      )}
+                    </p>
+                  )}
+                  {p.credit && (
                     <small>
-                      {tr("Добавлено участником. Данные не проверены.")}
+                      {p.credit} · IZOLYATSIA ·{" "}
+                      <a
+                        href="https://creativecommons.org/licenses/by-nc-nd/4.0/"
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        CC BY-NC-ND 4.0
+                      </a>
                     </small>
+                  )}
+                  {p.authorPost ? (
+                    <Trust x={x} post={p.authorPost} place />
+                  ) : (
+                    p.community && (
+                      <small>
+                        {tr("Добавлено участником. Данные не проверены.")}
+                      </small>
+                    )
                   )}
                   <VenueTools x={x} p={p} />
                   <small className="hours">

@@ -290,13 +290,18 @@ aside button:disabled {
   position: absolute;
   bottom: clamp(182px, 24vh, 230px);
   left: 50%;
-  transform: translateX(-50%);
+  translate: -50% 0;
   width: min(390px, 78vw);
   background: var(--white);
   border-radius: 21px;
   box-shadow: var(--shadow);
   padding: 8px;
   z-index: 3;
+}
+.venuePeek button:first-child,
+.venuePeek button:first-child > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .venuePeek button:first-child {
   flex: 1;
@@ -352,7 +357,7 @@ aside button:disabled {
   .venuePeek {
     bottom: 155px;
     left: 12px;
-    transform: none;
+    translate: none;
     width: calc(100% - 82px);
   }
   .venuePeek img {
@@ -380,4 +385,40 @@ aside button:disabled {
   .hubGrid {
     gap: 7px;
   }
+}
+.trustBlock,
+.tourGuide {
+  border-radius: 16px;
+  padding: 12px;
+  background: var(--soft);
+  margin: 8px 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.trustBlock strong,
+.tourGuide summary {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 750;
+}
+.trustBlock summary,
+.tourGuide summary {
+  cursor: pointer;
+  padding: 5px 0;
+}
+.trustStars {
+  display: flex;
+  gap: 6px;
+  color: #d5a000;
+}
+.trustStars button {
+  width: 33px;
+  height: 36px;
+}
+.trustBlock svg {
+  vertical-align: middle;
+}
+.routeDetails:has(.trustBlock) {
+  max-height: 52dvh;
+  overflow: auto;
 }

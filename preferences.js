@@ -17,6 +17,7 @@ const branches = {
     ["У воды", /озер|дніпр|набереж|остр/],
   ],
   3: [
+    ["Уличное искусство", /artwork|мурал|скульп|моза/],
     ["Театры", /театр|theatre|опер[ауи]|опера/],
     ["Галереи", /gallery|галер|arts_centre|арт-центр/],
     ["Книги", /books|library|книж|бібліот|библиот/],
@@ -52,13 +53,14 @@ const branches = {
     ["Архитектура", /дом|будин|архитект|замок|собор/],
   ],
   8: [
+    ["Фасады", /facade|фасад/],
     ["Храмы", /церк|собор|монаст|кірх|храм/],
     ["Замки и усадьбы", /castle|manor|палац|замок|садиб|усадьб/],
     ["Руины", /ruins|руїн|руин/],
     ["Памятники", /monument|пам.ят|памятник/],
   ],
   9: [
-    ["Скрытые места", /дворик|подвір|руин|ruins|заброш|прихован/],
+    ["Дворики", /дворик|подвір/],
     ["Парки и сады", /park|garden|парк|сад|сквер/],
     ["Панорамы", /viewpoint|смотров|оглядов|панорам/],
     ["Искусство на улице", /artwork|мурал|скульп|моза/],
@@ -69,6 +71,45 @@ const branches = {
     ["Достопримечательности", /attraction|достоприм/],
   ],
 };
+// Keep id 24 for games in existing profiles. Retire the old discovery filter.
+export function migratePreferences(key, value) {
+  if (key === "profile" && value.likes?.includes(23))
+    return { ...value, likes: value.likes.filter((id) => id !== 23) };
+  if (key === "tree-choices" && Object.hasOwn(value, "9/Скрытые места")) {
+    const copy = { ...value };
+    delete copy["9/Скрытые места"];
+    return copy;
+  }
+  if (key === "location-history")
+    return value.map((item) =>
+      item.key === "9/Скрытые места" ? { ...item, key: "9/Дворики" } : item,
+    );
+  return value;
+}
+export function discoveryTopics(v) {
+  if (!v.hiddenGroup) return null;
+  if (v.hiddenGroup === "yard")
+    return {
+      category: 9,
+      categories: [9, 7, 8],
+      type: "courtyard",
+      interests: [17],
+    };
+  if (v.hiddenGroup === "detail" && v.id.startsWith("detail-budinok-"))
+    return {
+      category: 8,
+      categories: [8, 7, 9],
+      type: "facade",
+      interests: [17],
+    };
+  const mosaic = v.hiddenGroup === "mosaic";
+  return {
+    category: 7,
+    categories: mosaic ? [7, 3, 9, 8] : [7, 3, 9],
+    type: "artwork",
+    interests: mosaic || v.hiddenGroup === "mini" ? [17] : [],
+  };
+}
 export function classify(p) {
   const label = [
     p.type,
@@ -84,7 +125,17 @@ export function classify(p) {
   return Object.fromEntries(
     p.categories.map((c) => [
       c,
-      branches[c]?.find(([, r]) => r.test(label))?.[0] || "Другие места",
+      c === 8 &&
+      (p.type === "facade" ||
+        p.hiddenGroup === "mosaic" ||
+        p.hiddenGroup === "yard")
+        ? "Фасады"
+        : c === 9 && p.type === "facade"
+          ? "Исторические места"
+          : c === 7 && p.type === "facade"
+            ? "Архитектура"
+            : branches[c]?.find(([, r]) => r.test(label))?.[0] ||
+              "Другие места",
     ]),
   );
 }

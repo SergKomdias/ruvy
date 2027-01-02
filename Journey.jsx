@@ -1,3 +1,5 @@
+import { VisitForm } from "./Reviews";
+import { Achievements } from "./Rewards";
 import React, { useEffect, useState, useRef } from "react";
 import { get, set } from "idb-keyval";
 import {
@@ -35,7 +37,6 @@ import {
   kyiv,
   isOpen,
   dayPlan,
-  secret,
   suits,
   moods,
   compress,
@@ -59,19 +60,18 @@ window.addEventListener("beforeinstallprompt", (e) => {
 });
 export const links = [
   ["Подобрать отдых", Smiley],
-  ["Афиша", CalendarDots],
+  ["Сегодня", CalendarDots],
   ["План на день", Clock],
   ["Вместе", UsersThree],
   ["Свайпы", Heart],
   ["Антискука", Lightning],
-  ["Секретные места", Compass],
   ["Сообщество", Fire],
-  ["Мой дневник", Notebook],
+  ["Достижения", Trophy],
   ["Слои карты", MapTrifold],
   ["Транспорт", Train],
   ["Укрытия", ShieldCheck],
   ["Добавить место", Plus],
-  ["Установить ruvi", DownloadSimple],
+  ["Установить ruvy", DownloadSimple],
 ];
 const panels = [
   "Открытия",
@@ -82,6 +82,23 @@ const panels = [
   ...links.map((a) => a[0]),
 ];
 export function useJourney(ready, open) {
+  const [hiddenPlaces, updateHidden] = useState([]);
+  useEffect(() => {
+    if (!ready) return;
+    const controller = new AbortController();
+    const load = () =>
+      call("hidden", null, controller.signal)
+        .then((items) => {
+          if (Array.isArray(items)) updateHidden(items);
+        })
+        .catch(() => {});
+    load();
+    const timer = setInterval(load, 86400000);
+    return () => {
+      clearInterval(timer);
+      controller.abort();
+    };
+  }, [ready]);
   const [feed, update] = useState(emptyFeed),
     [offline, failed] = useState(false),
     [diary, entries] = useState([]),
@@ -149,6 +166,7 @@ export function useJourney(ready, open) {
     rate(next);
   }
   return {
+    hiddenPlaces,
     feed,
     update,
     offline,
@@ -254,16 +272,9 @@ function Ideas({ x, mode }) {
       !p.restricted &&
       suits(p, mood) &&
       (!money || p.cost * x.people <= +money) &&
-      (mode !== "Секретные места" || secret(p)) &&
       (!near || walk(at, p.xy) <= near * 5) &&
       (!now || isOpen(p.hours, walk(at, p.xy), p.time) === true),
   );
-  if (mode === "Секретные места")
-    list.sort(
-      (a, b) =>
-        Number(String(b.id).startsWith("k")) -
-        Number(String(a.id).startsWith("k")),
-    );
   if ((wet && rain) || near)
     list.sort(
       (a, b) =>
@@ -285,7 +296,7 @@ function Ideas({ x, mode }) {
                 [
                   "Найдите три детали, которые обычно не замечаете.",
                   "Сделайте серию из трёх фотографий одного цвета.",
-                  "Найдите новый ракурс и запишите впечатление в дневник.",
+                  "Найдите новый ракурс и запишите впечатление.",
                 ][roll % 3],
               )}
             </p>
@@ -314,50 +325,46 @@ function Ideas({ x, mode }) {
     );
   return (
     <>
-      {mode !== "Секретные места" && (
-        <>
-          <Chips values={moods} value={mood} onChange={m} />
-          <h3>
-            {tr("Пешком")} · {tr(x.geo ? "Моя позиция" : "Старт")}
-          </h3>
-          <Chips
-            values={["Без лимита", "5 мин", "10 мин", "15 мин"]}
-            value={near}
-            onChange={n}
-          />
-          <button className="row" onClick={() => x.locate()}>
-            <NavigationArrow />
-            {tr("Моё местоположение")}
+      <Chips values={moods} value={mood} onChange={m} />
+      <h3>
+        {tr("Пешком")} · {tr(x.geo ? "Моя позиция" : "Старт")}
+      </h3>
+      <Chips
+        values={["Без лимита", "5 мин", "10 мин", "15 мин"]}
+        value={near}
+        onChange={n}
+      />
+      <button className="row" onClick={() => x.locate()}>
+        <NavigationArrow />
+        {tr("Моё местоположение")}
+      </button>
+      <div className="wrap">
+        <button
+          className={"pill " + (now ? "yellow" : "")}
+          onClick={() => o(!now)}
+        >
+          {tr("Открыто к приходу")}
+        </button>
+        <button
+          className={"pill " + (money === "500" ? "yellow" : "")}
+          onClick={() => b(money === "500" ? "" : "500")}
+        >
+          {tr("До 500 грн")}
+        </button>
+        {wet && (
+          <button
+            className={"pill " + (rain ? "yellow" : "")}
+            onClick={() => r(!rain)}
+          >
+            {tr("Сначала в помещении")}
           </button>
-          <div className="wrap">
-            <button
-              className={"pill " + (now ? "yellow" : "")}
-              onClick={() => o(!now)}
-            >
-              {tr("Открыто к приходу")}
-            </button>
-            <button
-              className={"pill " + (money === "500" ? "yellow" : "")}
-              onClick={() => b(money === "500" ? "" : "500")}
-            >
-              {tr("До 500 грн")}
-            </button>
-            {wet && (
-              <button
-                className={"pill " + (rain ? "yellow" : "")}
-                onClick={() => r(!rain)}
-              >
-                {tr("Сначала в помещении")}
-              </button>
-            )}
-          </div>
-          <p>
-            {tr(
-              "Время пешком приблизительное. Фильтр учитывает дорогу и весь визит по известному графику.",
-            )}
-          </p>
-        </>
-      )}
+        )}
+      </div>
+      <p>
+        {tr(
+          "Время пешком приблизительное. Фильтр учитывает дорогу и весь визит по известному графику.",
+        )}
+      </p>
       <h3>
         {tr("Для вас")} · {list.length}
       </h3>
@@ -560,7 +567,7 @@ function Day({ x }) {
   );
 }
 function Live({ x, mode }) {
-  const events = mode === "Афиша",
+  const events = mode === "Сегодня",
     safety = mode === "Укрытия";
   const [result, R] = useState(),
     [filter, F] = useState(0),
@@ -731,44 +738,18 @@ export function Stars({ rating, change }) {
 }
 export function VenueTools({ x, p }) {
   const entry = x.diary.find((d) => d.id === p.id);
-  const [edit, E] = useState(false),
-    [text, T] = useState(entry?.text || ""),
-    [rating, R] = useState(entry?.rating || 0),
-    [photo, P] = useState(entry?.photo || ""),
-    [err, error] = useState(false);
+  const [edit, E] = useState(false);
   const stat = x.feed.stats[p.id];
-  async function save(remove) {
-    try {
-      const rows = x.diary.filter((d) => d.id !== p.id);
-      if (!remove)
-        rows.unshift({
-          id: p.id,
-          name: p.name,
-          xy: p.xy,
-          category: p.category,
-          at: entry?.at || Date.now(),
-          text,
-          rating,
-          photo,
-        });
-      await x.saveDiary(rows);
-      E(false);
-      error(false);
-      if (remove) {
-        T("");
-        R(0);
-        P("");
-      }
-    } catch {
-      error(true);
-    }
-  }
   return (
     <div className="venueTools">
       <div className="wrap">
-        <button className="pill" onClick={() => E(!edit)}>
+        <button
+          aria-expanded={edit}
+          className={"pill " + (edit ? "yellow" : "")}
+          onClick={() => E(!edit)}
+        >
           <Notebook />
-          {tr(entry ? "В дневнике" : "Я здесь был")}
+          {tr(entry ? "Место посещено" : "Я здесь был")}
         </button>
         <button
           className="pill"
@@ -786,82 +767,52 @@ export function VenueTools({ x, p }) {
           {tr("Транспорт")}
         </a>
       </div>
-      {edit && (
-        <div className="journeyItem">
-          <small>{tr("Личная запись на этом устройстве")}</small>
-          <Stars rating={rating} change={R} />
-          <textarea
-            maxLength={800}
-            placeholder={tr("Впечатления")}
-            value={text}
-            onChange={(e) => T(e.target.value)}
-          />
-          <Photo onPhoto={P} />
-          {photo && <img src={photo} alt="" />}
-          {err && <p>{tr("Не удалось сохранить")}</p>}
-          <button className="primary yellow" onClick={() => save(false)}>
-            {tr("Сохранить")}
-          </button>
-          {entry && (
-            <button className="row" onClick={() => save(true)}>
-              {tr("Удалить запись")}
-            </button>
-          )}
-        </div>
-      )}
+      <VisitForm x={x} p={p} opened={edit} close={() => E(false)} />
     </div>
   );
 }
 function Journal({ x }) {
-  const goals = [
-    ["Исследователь Киева", 5, x.diary.length],
-    ["Кофеман", 3, x.diary.filter((d) => d.category === 6).length],
-    ["Ценитель искусства", 3, x.diary.filter((d) => d.category === 3).length],
-    ["Фотограф", 3, x.diary.filter((d) => d.photo).length],
-  ];
   return (
     <>
-      <div className="badges">
-        {goals.map(([name, n, count]) => (
-          <div key={name} className={count >= n ? "yellow" : ""}>
-            <Trophy weight={count >= n ? "fill" : "regular"} />
-            {tr(name)}
-            <small>
-              {Math.min(count, n)} / {n}
-            </small>
-          </div>
-        ))}
-      </div>
-      <p>
-        {tr(
-          "Отмечайте посещения в карточках мест. Записи хранятся только на этом устройстве.",
-        )}
-      </p>
-      <button className="row" onClick={() => x.go("Слои карты")}>
-        <MapTrifold />
-        {tr("Туман войны")}
-      </button>
-      {x.diary.map((d) => (
-        <button
-          key={d.id}
-          className="journeyItem"
-          onClick={() => x.card(x.byId.get(String(d.id)) || hydrate(d))}
-        >
-          <small>
-            {kyiv(new Date(d.at))} · {d.rating}/5
-          </small>
-          <b>{d.name}</b>
-          {d.text}
-          {d.photo && <img src={d.photo} alt="" />}
+      <Achievements x={x} />
+      <details>
+        <summary>{tr("Мои посещения")}</summary>
+        <p>
+          {tr(
+            "Отмечайте посещения в карточках мест. Записи хранятся только на этом устройстве.",
+          )}
+        </p>
+        <button className="row" onClick={() => x.go("Слои карты")}>
+          <MapTrifold />
+          {tr("Исследованные районы")}
         </button>
-      ))}
+        {x.diary.map((d) => (
+          <button
+            key={d.id}
+            className="journeyItem"
+            onClick={() => x.card(x.byId.get(String(d.id)) || hydrate(d))}
+          >
+            <small>
+              {kyiv(new Date(d.at))} · {d.rating}/5
+            </small>
+            <b>{d.name}</b>
+            {d.text}
+            {d.photo && <img src={d.photo} alt="" />}
+            {d.photos?.length > 1 && (
+              <small>
+                {tr("Фото")} · {d.photos.length}
+              </small>
+            )}
+          </button>
+        ))}
+      </details>
     </>
   );
 }
 export function Journey({ x, mode }) {
   if (!panels.includes(mode)) return null;
   if (mode === "Открытия") return <Hub x={x} />;
-  if (mode === "Мой дневник") return <Journal x={x} />;
+  if (mode === "Достижения") return <Journal x={x} />;
   if (mode === "Слои карты")
     return (
       <>
@@ -869,7 +820,7 @@ export function Journey({ x, mode }) {
           ["flat", "Карта 2D"],
           ["labels", "Цены и оценки"],
           ["heat", "Тепловая карта"],
-          ["fog", "Туман войны"],
+          ["fog", "Исследованные районы"],
         ].map(([key, name]) => (
           <button
             key={key}
@@ -885,7 +836,7 @@ export function Journey({ x, mode }) {
         ))}
         <p>
           {tr(
-            "Тепло показывает активность по отзывам и вашим отметкам. Туман открывается вокруг посещённых мест из дневника.",
+            "Тепловая карта показывает отзывы и отметки. Слой «Исследованные районы» затемняет карту за пределами мест, которые вы посетили.",
           )}
         </p>
         <button className="primary yellow" onClick={() => x.open("Мир")}>
@@ -893,7 +844,7 @@ export function Journey({ x, mode }) {
         </button>
       </>
     );
-  if (["Афиша", "Укрытия", "Транспорт"].includes(mode))
+  if (["Сегодня", "Укрытия", "Транспорт"].includes(mode))
     return <Live x={x} mode={mode} />;
   if (mode === "План на день") return <Day x={x} />;
   if (mode === "Свайпы") return <Swipe x={x} />;
@@ -910,7 +861,7 @@ export function Journey({ x, mode }) {
         code={query.get("trip")}
       />
     );
-  if (mode === "Установить ruvi")
+  if (mode === "Установить ruvy")
     return (
       <>
         <p>
@@ -920,7 +871,7 @@ export function Journey({ x, mode }) {
         </p>
         {install && (
           <button className="primary yellow" onClick={() => install.prompt()}>
-            {tr("Установить ruvi")}
+            {tr("Установить ruvy")}
           </button>
         )}
       </>
